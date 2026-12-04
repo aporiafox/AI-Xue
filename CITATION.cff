@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "《AI学》：普通高中人工智能通识课程实验教科书（必修第一册 · 第二册）"
+message: "如果您在教学、课程建设、科普或研究工作中引用或参考了本教材，请按以下格式保留原作者署名并注明出处。"
+type: software
+authors:
+  - family-names: "Gao"
+    given-names: "Jiankun"
+    alias: "高健坤 (@aporiafox)"
+version: "1.0.0"
+date-released: "2026-12-04"
+license: "CC-BY-NC-SA-4.0"
+repository-code: "https://github.com/aporiafox/AI-Xue"
+url: "https://github.com/aporiafox/AI-Xue/releases/tag/v1.0.0"
+keywords:
+  - "artificial intelligence"
+  - "high school textbook"
+  - "AI literacy"
+  - "large language models"
+  - "typst"
+  - "education"
+abstract: >-
+  《AI学》是一套面向高中生及零基础读者的两册开源人工智能通识课程实验教科书。
+  必修第一册（上册，97 页）系统梳理 Transformer、交互风格、混合专家、长上下文、开放权重与分词税、
+  原生多模态、智能体安全沙箱及幻觉与著作权；必修第二册（下册，81 页）以高中向量、概率与不等式为工具，
+  定量推导词嵌入、因果注意力与 MLA 压缩、温度采样、缩放幂律与 Roofline、偏好对齐相图、推理扩展律、
+  扩散双流 DiT 与安全经济边界。全书图文内容采用 CC BY-NC-SA 4.0 协议共享，Typst 模板与绘图脚本采用 MIT 协议开源。
+preferred-citation:
+  type: book
+  title: "《AI学》（必修第一册 · 上册 / 必修第二册 · 下册）"
+  authors:
+    - family-names: "Gao"
+      given-names: "Jiankun"
+      alias: "高健坤"
+  year: 2026
+  publisher:
+    name: "GitHub Open-Source Release (aporiafox/AI-Xue)"
+  url: "https://github.com/aporiafox/AI-Xue"
