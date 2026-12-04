@@ -1,0 +1,25 @@
+# 本地大体积历史草稿与临时渲染产物（不纳入 Git 版本库，成品 PDF 请传至 GitHub Releases）
+output/
+backup_v10_text/
+rewrite/
+docs/
+形象/
+素材/
+风格参考.pdf
+
+# 早期迭代废稿与原始未调色素材（正文仅引用 characters_v3_sketch/、diagrams/、real_photos_toned/）
+assets/characters/
+assets/characters_v2/
+assets/opensource_sheets/
+assets/real_photos/
+assets/prompts/
+vol1/99-sample-backmatter.typ
+
+# Python / OS / Editor temp files
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.DS_Store
+Thumbs.db
+desktop.ini
