@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《AI学》—— 开源双册高中人工智能通识实验教科书 & 互动数学实验站</title>
+  <style>
+    :root {
+      --paper: #FFFDF9;
+      --paper-warm: #F7F3EA;
+      --ink: #1F2328;
+      --muted: #5F6368;
+      --gold: #8C5E22;
+      --gold-soft: #FBF4E6;
+      --gold-line: #DEC49C;
+      --blue: #2C6485;
+      --blue-soft: #EDF5FA;
+      --blue-line: #AFCBE0;
+      --danger: #B9382C;
+      --danger-soft: #FDF0EE;
+      --ok: #2D7A4D;
+      --ok-soft: #EDF8F1;
+      --border: #E5DDD0;
+      --shadow: 0 12px 32px rgba(38, 30, 18, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Noto Sans CJK SC", sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+    .brand-dot {
+      display: inline-flex;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--gold) 50%, var(--blue) 50%);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.92rem;
+      flex-wrap: wrap;
+    }
+    .nav-links a { color: var(--muted); font-weight: 500; }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 12% 10%, rgba(140, 94, 34, 0.06), transparent 42%),
+                  radial-gradient(circle at 88% 18%, rgba(44, 100, 133, 0.06), transparent 42%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .badge-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .pill {
+      display: inline-block;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+    }
+    .pill.gold { background: var(--gold-soft); color: var(--gold); border-color: var(--gold-line); }
+    .pill.blue { background: var(--blue-soft); color: var(--blue); border-color: var(--blue-line); }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.25;
+      letter-spacing: -0.01em;
+    }
+    .hero-desc {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .cta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(140, 94, 34, 0.22);
+    }
+    .btn-secondary {
+      background: #fff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+    .hero-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+    }
+
+    /* Sections */
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    .sec-head {
+      margin-bottom: 24px;
+    }
+    .sec-kicker {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--blue);
+      margin-bottom: 4px;
+    }
+    h2 {
+      margin: 0 0 6px;
+      font-size: 1.55rem;
+    }
+    .sec-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Interactive Labs */
+    .labs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .lab-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(30, 26, 20, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .lab-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-line);
+      padding: 2px 9px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .lab-card h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      line-height: 1.35;
+    }
+    .lab-formula {
+      font-family: "Times New Roman", Georgia, serif;
+      background: var(--paper-warm);
+      border-left: 3px solid var(--blue);
+      padding: 7px 10px;
+      font-size: 0.92rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+    .status-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      background: var(--paper-warm);
+    }
+    .status-box.danger {
+      background: var(--danger-soft);
+      border-color: #EBC0BA;
+      color: #8A251B;
+    }
+    .status-box.ok {
+      background: var(--ok-soft);
+      border-color: #B4DFC5;
+      color: #1F5B37;
+    }
+    .viz-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 54px 1fr 48px;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+      font-size: 0.82rem;
+    }
+    .bar-track {
+      height: 11px;
+      background: #ECE6DA;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--blue), #4F92B8);
+      border-radius: 999px;
+      transition: width 0.15s ease;
+    }
+
+    /* Preview Gallery & Chapters */
+    .spread-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .spread-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 6px 20px rgba(30, 26, 20, 0.04);
+    }
+    .spread-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .spread-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+    }
+    .ch-list {
+      margin: 14px 0 0;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .ch-list li { margin: 4px 0; }
+
+    /* Modal Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(18, 18, 20, 0.84);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Footer */
+    footer {
+      padding: 32px 0 48px;
+      background: var(--paper-warm);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .labs-grid, .spread-grid, .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>《AI学》开源实验教科书</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#labs">互动微定理实验</a>
+        <a href="#preview">双册内页预览</a>
+        <a href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener">下载 PDF</a>
+        <a href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">GitHub 源码</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-row">
+            <span class="pill gold">必修第一册 · 97 页</span>
+            <span class="pill blue">必修第二册 · 81 页</span>
+            <span class="pill">CC BY-NC-SA 4.0 + MIT 模板</span>
+          </div>
+          <h1>《AI学》：高中生也能算懂的<br />人工智能通识教科书</h1>
+          <p class="hero-desc">
+            采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册<strong>只用高中向量、指对数、集合与二项分布</strong>，手推 20 条大模型底层微定理。
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener">
+              下载双册 300 DPI PDF (v1.0.0)
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">
+              查看 Typst 源码与模板
+            </a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <img
+            src="./assets/preview/cover_showcase.jpg"
+            alt="《AI学》必修第一册与第二册封面"
+            onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="labs">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Interactive Micro-Theorems</div>
+          <h2>互动微定理实验室（下册核心公式在线体验）</h2>
+          <p class="sec-sub">无需高数与微积分，拖动滑块，亲眼验证《AI学 · 必修第二册》里三个最反直觉的高中数学结论。</p>
+        </div>
+
+        <div class="labs-grid">
+          <!-- Lab 1: Majority Voting Degradation -->
+          <article class="lab-card">
+            <span class="lab-tag">下册第 6 章 · 定理 6.2</span>
+            <h3>三模型多数表决劣化定理</h3>
+            <div class="lab-formula">
+              P<sub>maj</sub>(p) = p&sup2;(3 &minus; 2p)，&nbsp;&Delta; = p(2p &minus; 1)(1 &minus; p)
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>单模型独立准确率 p</span>
+                <span id="lab1-p-val">0.40</span>
+              </div>
+              <input id="lab1-p" type="range" min="0.05" max="0.95" step="0.01" value="0.40" />
+            </div>
+            <div class="viz-box">
+              <svg id="lab1-svg" viewBox="0 0 280 156" width="100%" aria-label="多数表决劣化曲线">
+                <rect x="28" y="10" width="114" height="122" fill="#FDF0EE" />
+                <rect x="142" y="10" width="114" height="122" fill="#EDF8F1" />
+                <line x1="28" y1="132" x2="256" y2="132" stroke="#B7AEA0" stroke-width="1" />
+                <line x1="28" y1="10" x2="28" y2="132" stroke="#B7AEA0" stroke-width="1" />
+                <line x1="142" y1="10" x2="142" y2="132" stroke="#888" stroke-dasharray="3 3" stroke-width="1" />
+                <line x1="28" y1="132" x2="256" y2="10" stroke="#9AA0A6" stroke-dasharray="4 3" stroke-width="1.3" />
+                <path id="lab1-curve" fill="none" stroke="#2C6485" stroke-width="2.4" />
+                <line id="lab1-drop" stroke="#8C5E22" stroke-dasharray="2 2" stroke-width="1.2" />
+                <circle id="lab1-dot-single" r="4" fill="#777" />
+                <circle id="lab1-dot-maj" r="5" fill="#2C6485" />
+                <text x="142" y="147" text-anchor="middle" font-size="10" fill="#5F6368">p = 0.50 分水岭</text>
+              </svg>
+            </div>
+            <div id="lab1-status" class="status-box"></div>
+          </article>
+
+          <!-- Lab 2: Sycophancy Reversal -->
+          <article class="lab-card">
+            <span class="lab-tag">下册第 5 章 · 定理 5.1</span>
+            <h3>迎合奖励反超天平</h3>
+            <div class="lab-formula">
+              R(y<sub>syco</sub>) &minus; R(y<sub>true</sub>) = r &minus; &Delta;<sub>Q</sub> &gt; 0 &hArr; r &gt; &Delta;<sub>Q</sub>
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>真话固有优势 &Delta;<sub>Q</sub></span>
+                <span id="lab2-dq-val">1.2</span>
+              </div>
+              <input id="lab2-dq" type="range" min="0.1" max="3.0" step="0.1" value="1.2" />
+              <div class="control-label" style="margin-top:4px;">
+                <span>顺耳迎合奖励 r</span>
+                <span id="lab2-r-val">1.6</span>
+              </div>
+              <input id="lab2-r" type="range" min="0.0" max="3.5" step="0.1" value="1.6" />
+            </div>
+            <div class="viz-box">
+              <svg viewBox="0 0 280 132" width="100%" aria-label="迎合奖励反超天平">
+                <polygon points="140,86 126,118 154,118" fill="#DED5C6" />
+                <g id="lab2-beam" transform="rotate(0 140 76)">
+                  <line x1="42" y1="76" x2="238" y2="76" stroke="#45494E" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="140" cy="76" r="5" fill="#8C5E22" />
+                  <rect x="26" y="42" width="66" height="26" rx="6" fill="#EDF5FA" stroke="#2C6485" />
+                  <text x="59" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C6485">客观真话</text>
+                  <rect x="188" y="42" width="66" height="26" rx="6" fill="#FDF0EE" stroke="#B9382C" />
+                  <text x="221" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9382C">顺耳迎合</text>
+                </g>
+              </svg>
+            </div>
+            <div id="lab2-status" class="status-box"></div>
+          </article>
+
+          <!-- Lab 3: Softmax Temperature -->
+          <article class="lab-card">
+            <span class="lab-tag">下册第 3 章 · 定理 3.1</span>
+            <h3>Softmax 温度骰子</h3>
+            <div class="lab-formula">
+              P<sub>1</sub>(T) / P<sub>2</sub>(T) = e<sup>(z<sub>1</sub> &minus; z<sub>2</sub>) / T</sup>
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>采样温度 T（预设 logits: 4.2, 3.5, 2.6, 1.4, 0.5）</span>
+                <span id="lab3-t-val">0.70</span>
+              </div>
+              <input id="lab3-t" type="range" min="0.10" max="2.50" step="0.05" value="0.70" />
+            </div>
+            <div id="lab3-bars" class="viz-box"></div>
+            <div id="lab3-status" class="status-box"></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="preview">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Inside The Textbook</div>
+          <h2>双册体系与内页精选（点击图片可放大）</h2>
+          <p class="sec-sub">全套共计 178 页、89 幅编号图表，每章均配有「探究·实践」双轨实验与「练习与应用」参考答案。</p>
+        </div>
+
+        <div class="spread-grid">
+          <article class="spread-card">
+            <div class="spread-head">
+              <strong>必修 第一册（上册 · 97 页）</strong>
+              <span class="pill gold">谱系 · 风格指纹 · 协作</span>
+            </div>
+            <img
+              src="./assets/preview/vol1_spreads.jpg"
+              alt="《AI学》必修第一册内页精选"
+              data-zoom="1"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
+            />
+            <ul class="ch-list">
+              <li>第 1–2 章：Transformer 演进树、壳核剥离探针、五家“晚安”风格指纹</li>
+              <li>第 3–4 章：MoE 稀疏激活、长思考走神边界、长上下文“腰部盲区”</li>
+              <li>第 5–6 章：开放权重显存、中文分词税、实时语音与音画同源 DiT</li>
+              <li>第 7–8 章：智能体最小权限护栏、幻觉查证与“第 0 号样本”著作权</li>
+            </ul>
+          </article>
+
+          <article class="spread-card">
+            <div class="spread-head">
+              <strong>必修 第二册（下册 · 81 页）</strong>
+              <span class="pill blue">向量 · 概率 · 不等式</span>
+            </div>
+            <img
+              src="./assets/preview/vol2_spreads.jpg"
+              alt="《AI学》必修第二册内页精选"
+              data-zoom="1"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
+            />
+            <ul class="ch-list">
+              <li>第 1–2 章：BPE 膨胀率、球面弦长恒等式、凸组合有界性与 MLA 压缩</li>
+              <li>第 3–4 章：温度分差缩放、Top-p 核截断、幂律缩放与 Roofline 屋顶</li>
+              <li>第 5–6 章：迎合奖励反超、对齐税、Pass@k 与三模型表决劣化定理</li>
+              <li>第 7–8 章：平均池化丢失、扩散守恒、绿名单水印与人机净省时边界</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong>关于《AI学》与开源协议</strong>
+        <p style="margin:6px 0 0;">
+          教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费共享（欢迎个人阅读、学校课堂免费打印与非商改编，请保留作者署名）；Typst 排版宏库与 Matplotlib 绘图脚本采用 <strong>MIT License</strong> 彻底开源。
+        </p>
+      </div>
+      <div>
+        <strong>协同透明与致谢</strong>
+        <p style="margin:6px 0 0;">
+          角色拟人设定致敬 B 站创作者 <strong>ZipZipPipe（胖次狐）</strong>《大AI和小AI们》及 <code>ai-chan-sheets</code> 社区；问题勘误与交流欢迎前往 <a href="https://github.com/aporiafox/AI-Xue/issues" target="_blank" rel="noopener">GitHub Issues</a>。
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
+    <img id="lightbox-img" src="" alt="放大预览" />
+  </div>
+
+  <script>
+    (function () {
+      // Lab 1: Majority voting curve & point
+      const pSlider = document.getElementById("lab1-p");
+      const pVal = document.getElementById("lab1-p-val");
+      const curve = document.getElementById("lab1-curve");
+      const dropLine = document.getElementById("lab1-drop");
+      const dotSingle = document.getElementById("lab1-dot-single");
+      const dotMaj = document.getElementById("lab1-dot-maj");
+      const lab1Status = document.getElementById("lab1-status");
+
+      function mapX(p) { return 28 + p * 228; }
+      function mapY(y) { return 132 - y * 122; }
+
+      const pts = [];
+      for (let i = 0; i <= 100; i++) {
+        const x = i / 100;
+        const y = x * x * (3 - 2 * x);
+        pts.push((i === 0 ? "M" : "L") + mapX(x).toFixed(1) + "," + mapY(y).toFixed(1));
+      }
+      curve.setAttribute("d", pts.join(" "));
+
+      function updateLab1() {
+        const p = parseFloat(pSlider.value);
+        const pmaj = p * p * (3 - 2 * p);
+        const delta = pmaj - p;
+        pVal.textContent = p.toFixed(2);
+
+        const cx = mapX(p);
+        const y1 = mapY(p);
+        const y2 = mapY(pmaj);
+        dotSingle.setAttribute("cx", cx.toFixed(1));
+        dotSingle.setAttribute("cy", y1.toFixed(1));
+        dotMaj.setAttribute("cx", cx.toFixed(1));
+        dotMaj.setAttribute("cy", y2.toFixed(1));
+        dropLine.setAttribute("x1", cx.toFixed(1));
+        dropLine.setAttribute("x2", cx.toFixed(1));
+        dropLine.setAttribute("y1", y1.toFixed(1));
+        dropLine.setAttribute("y2", y2.toFixed(1));
+
+        const pct1 = (p * 100).toFixed(1);
+        const pctMaj = (pmaj * 100).toFixed(1);
+        const diff = (delta * 100).toFixed(2);
+        if (p < 0.5) {
+          lab1Status.className = "status-box danger";
+          lab1Status.innerHTML =
+            "单模型 <strong>" + pct1 + "%</strong> &rarr; 三票表决 <strong>" + pctMaj + "%</strong>（净变化 <strong>" + diff + "%</strong>）。<br />无核验时，三个弱模型投票反而越投越错！";
+        } else if (Math.abs(p - 0.5) < 0.005) {
+          lab1Status.className = "status-box";
+          lab1Status.innerHTML = "恰好处于 <strong>50.0%</strong> 临界分水岭：三票多数表决与单模型打平。";
+        } else {
+          lab1Status.className = "status-box ok";
+          lab1Status.innerHTML =
+            "单模型 <strong>" + pct1 + "%</strong> &rarr; 三票表决 <strong>" + pctMaj + "%</strong>（净增益 <strong>+" + diff + "%</strong>）。<br />越过 0.5 门槛后，独立多数表决才能稳定提分。";
+        }
+      }
+      pSlider.addEventListener("input", updateLab1);
+      updateLab1();
+
+      // Lab 2: Sycophancy balance
+      const dqSlider = document.getElementById("lab2-dq");
+      const rSlider = document.getElementById("lab2-r");
+      const dqVal = document.getElementById("lab2-dq-val");
+      const rVal = document.getElementById("lab2-r-val");
+      const beam = document.getElementById("lab2-beam");
+      const lab2Status = document.getElementById("lab2-status");
+
+      function updateLab2() {
+        const dq = parseFloat(dqSlider.value);
+        const r = parseFloat(rSlider.value);
+        dqVal.textContent = dq.toFixed(1);
+        rVal.textContent = r.toFixed(1);
+
+        const diff = r - dq;
+        const angle = Math.max(-14, Math.min(14, diff * 8));
+        beam.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 140 76)");
+
+        if (diff > 0.001) {
+          lab2Status.className = "status-box danger";
+          lab2Status.innerHTML =
+            "<strong>r &minus; &Delta;<sub>Q</sub> = +" + diff.toFixed(1) + " &gt; 0</strong>：顺耳加分压过真话优势，诱导提问将让模型顺着错误改口。";
+        } else {
+          lab2Status.className = "status-box ok";
+          lab2Status.innerHTML =
+            "<strong>r &minus; &Delta;<sub>Q</sub> = " + diff.toFixed(1) + " &le; 0</strong>：真实质量分差占优，模型倾向顶住诱导、维持客观回答。";
+        }
+      }
+      dqSlider.addEventListener("input", updateLab2);
+      rSlider.addEventListener("input", updateLab2);
+      updateLab2();
+
+      // Lab 3: Softmax Temperature
+      const tSlider = document.getElementById("lab3-t");
+      const tVal = document.getElementById("lab3-t-val");
+      const barsWrap = document.getElementById("lab3-bars");
+      const lab3Status = document.getElementById("lab3-status");
+      const tokens = [
+        { word: "晚安", z: 4.2 },
+        { word: "好梦", z: 3.5 },
+        { word: "早点睡", z: 2.6 },
+        { word: "代码", z: 1.4 },
+        { word: "草莓", z: 0.5 }
+      ];
+
+      function updateLab3() {
+        const T = parseFloat(tSlider.value);
+        tVal.textContent = T.toFixed(2);
+        const scaled = tokens.map(function (t) { return t.z / T; });
+        const maxS = Math.max.apply(null, scaled);
+        const exps = scaled.map(function (s) { return Math.exp(s - maxS); });
+        const sumE = exps.reduce(function (a, b) { return a + b; }, 0);
+        const probs = exps.map(function (e) { return e / sumE; });
+
+        barsWrap.innerHTML = tokens.map(function (t, i) {
+          const pct = (probs[i] * 100).toFixed(1);
+          return (
+            '<div class="bar-row">' +
+              '<span>' + t.word + '</span>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+              '<span style="text-align:right;font-variant-numeric:tabular-nums;">' + pct + '%</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        const ratio = Math.exp((tokens[0].z - tokens[1].z) / T);
+        const ratioText = ratio > 999 ? "> 999" : ratio.toFixed(2);
+        lab3Status.className = "status-box";
+        lab3Status.innerHTML =
+          "头名“晚安”与次名“好梦”概率比 P<sub>1</sub>/P<sub>2</sub> = <strong>" + ratioText + "</strong>。" +
+          (T <= 0.35 ? "低温下趋近确定性贪心输出。" : T >= 1.5 ? "高温显著拉平长尾，冷门词更易被抽中。" : "中温兼顾主干流畅度与表达多样性。");
+      }
+      tSlider.addEventListener("input", updateLab3);
+      updateLab3();
+
+      // Lightbox
+      const lb = document.getElementById("lightbox");
+      const lbImg = document.getElementById("lightbox-img");
+      document.querySelectorAll("img[data-zoom]").forEach(function (img) {
+        img.addEventListener("click", function () {
+          lbImg.src = img.src;
+          lb.classList.add("open");
+        });
+      });
+      lb.addEventListener("click", function () {
+        lb.classList.remove("open");
+      });
+    })();
+  </script>
+</body>
+</html>

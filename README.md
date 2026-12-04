@@ -1,6 +1,10 @@
 # 《AI学》—— 普通高中人工智能通识课程实验教科书（上、下两册）
 
 <p align="center">
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="https://aporiafox.github.io/AI-Xue/">在线试读与互动数学实验站</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">下载双册高清 PDF (v1.0.0)</a>
+</p>
+
+<p align="center">
   <img src="https://img.shields.io/badge/Version-v1.0.0-8C5E22?style=flat-square" alt="Version v1.0.0" />
   <img src="https://img.shields.io/badge/Pages-178%20Pages%20(Vol%201%20%2B%20Vol%202)-2C6485?style=flat-square" alt="178 Pages" />
   <img src="https://img.shields.io/badge/Content%20License-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square" alt="CC BY-NC-SA 4.0" />
