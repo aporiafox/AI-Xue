@@ -1,5 +1,17 @@
 # 《AI学》—— 普通高中人工智能通识课程实验教科书（上、下两册）
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Version-v1.0.0-8C5E22?style=flat-square" alt="Version v1.0.0" />
+  <img src="https://img.shields.io/badge/Pages-178%20Pages%20(Vol%201%20%2B%20Vol%202)-2C6485?style=flat-square" alt="178 Pages" />
+  <img src="https://img.shields.io/badge/Content%20License-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square" alt="CC BY-NC-SA 4.0" />
+  <img src="https://img.shields.io/badge/Template%20License-MIT-5B6B7A?style=flat-square" alt="MIT License" />
+  <img src="https://img.shields.io/badge/Built%20with-Typst-239DAD?style=flat-square" alt="Built with Typst" />
+</p>
+
+<p align="center">
+  <img src="assets/preview/cover_showcase.jpg" width="92%" alt="《AI学》上下册封面" />
+</p>
+
 > **作者 / 人类统筹主编**：高健坤 ([@aporiafox](https://github.com/aporiafox))  
 > **官方开源仓库**：https://github.com/aporiafox/AI-Xue  
 > **版次定位**：通识实验本（2026 年 12 月第 1 版，v13 定稿）  
@@ -9,7 +21,7 @@
 
 ## 一、全套定位与结构总览
 
-《AI学》面向高中生及零基础好奇读者，用“故事漫画破冰 × 高中初等数学落地 × 人机协作实战”的方式，把当代人工智能（Transformer、注意力与 KV Cache、混合专家、长上下文、开放权重、多模态音画生成、智能体沙箱、偏好对齐、推理扩展律与人工智能法治伦理）讲清、算透。
+《AI学》面向高中生及零基础好奇读者，采用经典高中教材体例，以“故事漫画破冰 × 高中初等数学落地 × 人机协作实战”的方式，把当代人工智能（Transformer、注意力与 KV Cache、混合专家、长上下文、开放权重、多模态音画生成、智能体沙箱、偏好对齐、推理扩展律与人工智能法治伦理）讲清、算透。
 
 | 分册 | 页数 | 核心定位 | 章节概览 |
 |---|---|---|---|
@@ -21,9 +33,25 @@
 
 ---
 
-## 二、获取成品 PDF
+## 内页精选预览
 
-请前往本仓库右侧 **[Releases v1.0.0](https://github.com/aporiafox/AI-Xue/releases/latest)** 下载最新打包的双册高清 PDF（推荐下载文件名）：
+**必修 第一册（上册）**：技术谱系、1+12 模型生态长卷、五家对话风格指纹与角色图鉴
+
+<p align="center">
+  <img src="assets/preview/vol1_spreads.jpg" width="92%" alt="《AI学》必修第一册内页精选" />
+</p>
+
+**必修 第二册（下册）**：只用高中向量、概率与不等式，定量推导 20 条硬核微定理与工程判据
+
+<p align="center">
+  <img src="assets/preview/vol2_spreads.jpg" width="92%" alt="《AI学》必修第二册内页精选" />
+</p>
+
+---
+
+## 二、获取成品 PDF（全书免费开源）
+
+👉 **推荐一键下载**：请前往本仓库右侧 **[Releases v1.0.0](https://github.com/aporiafox/AI-Xue/releases/latest)** 直接获取最新打包的双册高清 PDF（推荐保存文件名）：
 - `AI学_必修第一册_上册.pdf`（10.71 MB，97 页）
 - `AI学_必修第二册_下册.pdf`（5.84 MB，81 页）
 
