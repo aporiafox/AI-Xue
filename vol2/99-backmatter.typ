@@ -64,7 +64,7 @@
 ]
 
 #let ans-ch(t) = block(breakable: false, sticky: true, above: 15pt, below: 7pt)[
-  #text(font: f-sans, size: 11.5pt, fill: c-sci-blue, weight: "bold")[#t]
+  #col-badge("答")#h(4pt)#text(font: f-sans, size: 11.5pt, fill: c-sci-blue, weight: "bold")[#t]
 ]
 
 #current-chapter.update("附录二　参考答案")

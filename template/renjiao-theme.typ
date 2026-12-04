@@ -134,23 +134,32 @@
 // 首行缩进标准正文段落（段间距显著大于段内行距，层次清晰）
 #let p(body) = block(width: 100%, above: 1.18em, below: 1.18em)[#h(2em)#body]
 
-// 栏目微章（外框高度锚定于标准字面框，绝不撑高所在行基线）
+// 栏目图形徽标（完全采用矢量 SVG 图形标识，外框高度锚定于标准字面框）
 #let col-badge(glyph, color: none) = context {
   let c = if color != none { color } else { book-accent.get() }
+  let is-blue = (c == rgb("#2C6485") or c == rgb("#4A6B88"))
+  let icon = if glyph == "问" {
+    "question"
+  } else if glyph == "焦" {
+    "focus"
+  } else if glyph in ("律", "技", "理", "词", "表") {
+    "rule"
+  } else if glyph == "探" {
+    "experiment"
+  } else if glyph in ("漫", "剧", "谱", "跋") {
+    "science"
+  } else if glyph == "整" {
+    "summary"
+  } else if glyph in ("练", "答") {
+    "practice"
+  } else {
+    "note"
+  }
+  let sub = if is-blue { "blue/" } else { "" }
   box(
-    height: 0.68em,
-    baseline: 0em,
-    align(
-      horizon,
-      rect(
-        width: 13.4pt,
-        height: 13.4pt,
-        radius: 2.5pt,
-        stroke: 0.8pt + c,
-        fill: accent-tint(c),
-        align(center + horizon, text(font: f-sans, size: 7.6pt, fill: c, weight: "bold")[#glyph]),
-      ),
-    ),
+    height: 0.78em,
+    baseline: 0.14em,
+    align(horizon, image("../assets/diagrams/column-guide/" + sub + icon + ".svg", width: 13.8pt, height: 13.8pt, fit: "contain")),
   )
 }
 

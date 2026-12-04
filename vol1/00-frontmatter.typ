@@ -79,12 +79,12 @@
     #line(length: 100%, stroke: 1.1pt + c-gold)
   ]
 
-  #let guide-item(glyph, tag, desc) = block(width: 100%, breakable: false, above: 0pt, below: 0pt)[
+  #let guide-item(icon, tag, desc) = block(width: 100%, breakable: false, above: 0pt, below: 0pt)[
     #grid(
-      columns: (auto, 1fr),
-      column-gutter: 7pt,
+      columns: (9mm, 1fr),
+      column-gutter: 8pt,
       align: top,
-      box(inset: (top: 1.5pt))[#col-badge(glyph)],
+      box(inset: (top: 1pt))[#image("../assets/diagrams/column-guide/" + icon + ".svg", width: 9mm, height: 9mm, fit: "contain", alt: tag + "图标")],
       [
         #text(font: f-sans, size: 10.4pt, fill: c-gold, weight: "bold")[#tag]
         #v(3.5pt)
@@ -107,29 +107,29 @@
 
   #v(2mm)
   #guide-row(
-    guide-item("问", "问题探讨", "放在第 1 节开头左侧，先讲一个具体场景，再提出两个贴近日常的问题；第 2、3 节改用轻量左竖线引子自然过渡。"),
-    guide-item("焦", "本节聚焦", "放在节首右侧或引子下方，用三条短句点出本节重点，方便课前预习和课后自查。"),
+    guide-item("question", "问题探讨", "放在第 1 节开头左侧，先讲一个具体场景，再提出两个贴近日常的问题；第 2、3 节改用轻量左竖线引子自然过渡。"),
+    guide-item("focus", "本节聚焦", "放在节首右侧或引子下方，用三条短句点出本节重点，方便课前预习和课后自查。"),
   )
   #v(7.5pt)
   #line(length: 100%, stroke: 0.45pt + c-gold-light)
   #v(7.5pt)
   #guide-row(
-    guide-item("注", "旁栏批注", "穿插在正文外侧，包括“思考”“相关信息”和“学科交叉”，用来补充背景史料或提出即时追问。"),
-    guide-item("律", "核心规律", "用金边缺口方框标出，带“律”或“技”字徽标，凝练能跨模型反复使用的判别规律与实操方法。"),
+    guide-item("note", "旁栏批注", "穿插在正文外侧，包括“思考”“相关信息”和“学科交叉”，用来补充背景史料或提出即时追问。"),
+    guide-item("rule", "核心规律", "用金边缺口方框配图形徽标标出，凝练能跨模型反复使用的判别规律与实操方法。"),
   )
   #v(7.5pt)
   #line(length: 100%, stroke: 0.45pt + c-gold-light)
   #v(7.5pt)
   #guide-row(
-    guide-item("探", "探究·实践", "每章配一次双轨小实验，既有纸笔案例分析，也有可动手的网页实测，重在凭证据下结论。"),
-    guide-item("漫", "科学漫步", "包括“科学漫步”和“与社会的联系”，从容讲述模型背后的产业分工、法律争议与社会生活故事。"),
+    guide-item("experiment", "探究·实践", "每章配一次双轨小实验，既有纸笔案例分析，也有可动手的网页实测，重在凭证据下结论。"),
+    guide-item("science", "科学漫步", "包括“科学漫步”和“与社会的联系”，从容讲述模型背后的产业分工、法律争议与社会生活故事。"),
   )
   #v(7.5pt)
   #line(length: 100%, stroke: 0.45pt + c-gold-light)
   #v(7.5pt)
   #guide-row(
-    guide-item("整", "本章小结", "放在每章末尾，用一段导语配一张对照表，对比核心概念、常见误区和正确认识，帮你及时纠偏。"),
-    guide-item("练", "练习与应用", "分“一、概念检测”和“二、拓展应用”两组题目，书末附录二提供完整参考答案，方便自我检验。"),
+    guide-item("summary", "本章小结", "放在每章末尾，用一段导语配一张对照表，对比核心概念、常见误区和正确认识，帮你及时纠偏。"),
+    guide-item("practice", "练习与应用", "分“一、概念检测”和“二、拓展应用”两组题目，书末附录二提供完整参考答案，方便自我检验。"),
   )
 
   #v(8mm)
