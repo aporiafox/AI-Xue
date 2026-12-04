@@ -72,3 +72,9 @@
 2. **Templates & Scripts ([MIT License](LICENSE-MIT))**: [`template/`](template/) and [`scripts/`](scripts/) are completely MIT-licensed for open reuse.
 3. **Human-AI Collaboration Disclosure**: Curriculum architecture, derivations, and final editorial responsibility belong to the human lead author. During drafting and verification, Gemini, Claude, ChatGPT/Codex, DeepSeek, Kimi, Qwen, and GLM assisted with fact-checking, plotting scripts, and cross-review (documented in [NOTICE](NOTICE)).
 4. **Character Inspiration**: Illustrated mascot guides pay tribute to Bilibili creator **ZipZipPipe (胖次狐)** (*《大AI和小AI们》*) and the open-source **`ai-chan-sheets`** community.
+
+---
+
+## Maintenance Status
+
+`v1.0.0` is a complete, finalized release. As a full-time student, the author does not plan active ongoing maintenance or rapid issue turnaround. Feel free to leave errata or classroom feedback in [GitHub Issues](https://github.com/aporiafox/AI-Xue/issues) (batched fixes may be published occasionally), or fork and adapt the MIT-licensed Typst template freely.

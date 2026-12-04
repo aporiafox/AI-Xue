@@ -59,7 +59,7 @@
 - `AI学_必修第一册_上册.pdf`（10.71 MB，97 页）
 - `AI学_必修第二册_下册.pdf`（5.84 MB，81 页）
 
-🇨🇳 **国内读者直达（百度网盘永久有效）**：[点击获取双册高清 PDF](https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026)（提取码：`2026`）
+🇨🇳 **国内读者直达（永久有效，免梯子）**：[夸克网盘直达](https://pan.quark.cn/s/c52d03f90651) ｜ [百度网盘直达](https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026)（提取码：`2026`）
 
 ---
 
@@ -107,3 +107,9 @@ python scripts/build_split_diagrams_v2.py
 2. **排版模板与代码脚本（`template/`、`scripts/`）**：采用 **[MIT License](LICENSE-MIT)** 彻底开源，欢迎自由复用这套 Typst 教科书排版与绘图框架（请保留版权声明）。
 3. **人机协同说明**：全书课程体系规划、叙事结构、数理推导与终审定稿由人类作者**高健坤**统筹完成并承担最终责任；写作与编校过程中引入了 Gemini、Claude、ChatGPT、DeepSeek、Kimi、Qwen、GLM 等硅基模型协助资料核验、脚本工程与版式审读（详见 [NOTICE](NOTICE)）。
 4. **角色形象致谢**：书中拟人角色设定致敬 B 站创作者 **ZipZipPipe（胖次狐）** 的《大AI和小AI们》及 GitHub 开源社区 **`ai-chan-sheets`** 贡献者。
+
+---
+
+## 六、维护状态说明
+
+本套教材 `v1.0.0` 为完整定稿版。编写者目前为在校学生，日常学业优先，**暂无长期高频维护或实时回复私信的计划**；如果你在阅读中发现错别字、公式笔误或有教学使用反馈，欢迎统一留在 **[Issues 勘误与交流集中帖](https://github.com/aporiafox/AI-Xue/issues)**，攒够一批后会不定期打包修订。也非常欢迎各位老师、同学与开发者在遵守对应开源协议的前提下直接 Fork 改编！
