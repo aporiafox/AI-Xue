@@ -10,6 +10,7 @@ date-released: "2026-12-08"
 license: "CC-BY-NC-SA-4.0"
 repository-code: "https://github.com/aporiafox/AI-Xue"
 url: "https://github.com/aporiafox/AI-Xue/releases/tag/v1.1.1"
+doi: "10.5281/zenodo.24973355"
 keywords:
   - "artificial intelligence"
   - "foundations of AI"
@@ -35,3 +36,4 @@ preferred-citation:
   publisher:
     name: "GitHub Open-Source Release (aporiafox/AI-Xue)"
   url: "https://github.com/aporiafox/AI-Xue"
+  doi: "10.5281/zenodo.24973355"
