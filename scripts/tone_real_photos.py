@@ -7,8 +7,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageEnhance
 
-SRC_DIR = Path(r"c:\Users\admin\Desktop\AI学教材\assets\real_photos")
-DST_DIR = Path(r"c:\Users\admin\Desktop\AI学教材\assets\real_photos_toned")
+ROOT = Path(__file__).resolve().parent.parent
+SRC_DIR = ROOT / "assets" / "real_photos"
+DST_DIR = ROOT / "assets" / "real_photos_toned"
 DST_DIR.mkdir(parents=True, exist_ok=True)
 
 

@@ -1,7 +1,7 @@
 # 《AI学》—— 普通高中人工智能通识课程实验教科书（上、下两册）
 
 <p align="center">
-  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="https://aporiafox.github.io/AI-Xue/">在线试读与互动数学实验站</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">下载双册高清 PDF (v1.0.0)</a>
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="https://aporiafox.github.io/AI-Xue/">在线试读与互动数学实验站</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">下载双册高清 PDF (v1.0.0)</a> · <a href="https://github.com/aporiafox/AI-Xue/discussions">读者讨论区</a>
 </p>
 
 <p align="center">
@@ -20,7 +20,7 @@
 
 > **作者 / 人类统筹主编**：高健坤 ([@aporiafox](https://github.com/aporiafox))  
 > **官方开源仓库**：https://github.com/aporiafox/AI-Xue  
-> **版次定位**：通识实验本（2026 年 12 月第 1 版，v13 定稿）  
+> **版次定位**：通识实验本（2026 年 12 月第 1 版，v1.0.0）  
 > **授权协议**：教材图文内容遵循 **[CC BY-NC-SA 4.0](LICENSE)**；排版模板与绘图脚本遵循 **[MIT License](LICENSE-MIT)**
 
 ---
@@ -58,8 +58,8 @@
 ## 二、获取成品 PDF（全书免费开源）
 
 👉 **推荐一键下载**：请前往本仓库右侧 **[Releases v1.0.0](https://github.com/aporiafox/AI-Xue/releases/latest)** 直接获取最新打包的双册高清 PDF（推荐保存文件名）：
-- `AI学_必修第一册_上册.pdf`（10.71 MB，97 页）
-- `AI学_必修第二册_下册.pdf`（5.84 MB，81 页）
+- `AI学_必修第一册_上册.pdf`（10.73 MB，97 页）
+- `AI学_必修第二册_下册.pdf`（5.85 MB，81 页）
 
 🇨🇳 **国内读者直达（永久有效，免梯子）**：[夸克网盘直达](https://pan.quark.cn/s/c52d03f90651) ｜ [百度网盘直达](https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026)（提取码：`2026`）
 
@@ -117,7 +117,7 @@ python scripts/build_print_16k.py
 
 ## 六、维护状态说明
 
-本套教材 `v1.0.0` 为完整定稿版。编写者目前为在校学生，日常学业优先，**暂无长期高频维护或实时回复私信的计划**；如果你在阅读中发现错别字、公式笔误或有教学使用反馈，欢迎统一留在 **[Issues 勘误与交流集中帖](https://github.com/aporiafox/AI-Xue/issues)**，攒够一批后会不定期打包修订。也非常欢迎各位老师、同学与开发者在遵守对应开源协议的前提下直接 Fork 改编！
+本套教材 `v1.0.0` 为完整定稿版。编写者目前为在校学生，日常学业优先，**暂无长期高频维护或实时回复私信的计划**。欢迎在 **[GitHub Discussions 讨论区](https://github.com/aporiafox/AI-Xue/discussions)** 自由交流读后感、教学体验或改编思路；如发现错别字、公式笔误或构建脚本 Bug，请提交至 **[Issues 勘误集中帖](https://github.com/aporiafox/AI-Xue/issues)**，攒够一批后会不定期打包修订。也非常欢迎各位老师、同学与开发者在遵守对应开源协议的前提下直接 Fork 改编！
 
 <details>
 <summary>📈 项目 Star 增长趋势（Star History）</summary>

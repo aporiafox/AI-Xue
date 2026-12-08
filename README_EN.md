@@ -1,7 +1,7 @@
 # AI-Xue (《AI学》) — An Open-Source High-School AI Literacy Textbook (Vol. 1 & Vol. 2)
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://aporiafox.github.io/AI-Xue/?lang=en">Interactive Preview & Math Labs</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">Download PDFs (v1.0.0)</a>
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://aporiafox.github.io/AI-Xue/?lang=en">Interactive Preview & Math Labs</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">Download PDFs (v1.0.0)</a> · <a href="https://github.com/aporiafox/AI-Xue/discussions">Discussions</a>
 </p>
 
 <p align="center">
@@ -34,7 +34,7 @@
 | **Volume 2 (下册)** | **81 pages** | *Rational Blue* · First-Principles High-School Math | **20 micro-theorems & engineering bounds** using only vectors, logs/exponentials, set intersections, and binomial probability: cosine-chord identity, $O(L^2 d)$ attention & MLA KV-cache, Softmax temperature scaling, scaling laws & Roofline bandwidth wall, sycophancy reversal ($r > \Delta_Q$), 3-model majority voting trap ($p < 0.5$), pooling order loss, least-privilege intersection, green-list watermarking ($2^{-k}$), and net human-AI time-saving threshold |
 
 - **89 numbered figures & diagrams** (including 31 custom single-panel Matplotlib technical plots and a panoramic *Last Supper*-style 1+12 model genealogy illustration).
-- Both print-grade **300 DPI PDFs** are optimized to **~10 MB** (`10.71 MB` for Vol. 1; `5.84 MB` for Vol. 2) for instant sharing and classroom printing.
+- Both print-grade **300 DPI PDFs** are optimized to **~10 MB** (`10.73 MB` for Vol. 1; `5.85 MB` for Vol. 2) for instant sharing and classroom printing.
 - Includes an **[Interactive Micro-Theorem Web Lab](https://aporiafox.github.io/AI-Xue/?lang=en)** (pure HTML/JS/SVG, EN/ZH switchable) where readers can play with 5 core bounds directly in the browser: the 3-model voting trap, sycophancy reversal balance, Softmax temperature dice, quadratic attention vs. MLA compression, and the human-AI net time-saving threshold.
 
 ---
@@ -73,14 +73,14 @@
 
 1. **Content ([CC BY-NC-SA 4.0](LICENSE))**: Free to download, print for classrooms, and share non-commercially with attribution to **高健坤 (Jiankun Gao / @aporiafox)**. Commercial sale or redistribution is prohibited without written permission.
 2. **Templates & Scripts ([MIT License](LICENSE-MIT))**: [`template/`](template/) and [`scripts/`](scripts/) are completely MIT-licensed for open reuse.
-3. **Human-AI Collaboration Disclosure**: Curriculum architecture, derivations, and final editorial responsibility belong to the human lead author. During drafting and verification, Gemini, Claude, ChatGPT/Codex, DeepSeek, Kimi, Qwen, and GLM assisted with fact-checking, plotting scripts, and cross-review (documented in [NOTICE](NOTICE)).
+3. **Human-AI Collaboration Disclosure**: All curriculum architecture, all 20 mathematical derivations, 33 exercise solutions, prose editing, and final sign-off are authored and verified line-by-line by the human lead author. During drafting and QA, Gemini, Claude, ChatGPT/Codex, DeepSeek, Kimi, Qwen, and GLM assisted with fact-checking, plotting code, and cross-review (non-authorial, documented in [NOTICE](NOTICE)).
 4. **Character Inspiration**: Illustrated mascot guides pay tribute to Bilibili creator **ZipZipPipe (胖次狐)** (*《大AI和小AI们》*) and the open-source **`ai-chan-sheets`** community.
 
 ---
 
 ## Maintenance Status
 
-`v1.0.0` is a complete, finalized release. As a full-time student, the author does not plan active ongoing maintenance or rapid issue turnaround. Feel free to leave errata or classroom feedback in [GitHub Issues](https://github.com/aporiafox/AI-Xue/issues) (batched fixes may be published occasionally), or fork and adapt the MIT-licensed Typst template freely.
+`v1.0.0` is a complete, finalized release. As a full-time student, the author does not plan active ongoing maintenance or rapid issue turnaround. Open discussion, reading notes, and forks are welcome in **[GitHub Discussions](https://github.com/aporiafox/AI-Xue/discussions)**; for typos, formula errata, or build issues, please file them in **[GitHub Issues](https://github.com/aporiafox/AI-Xue/issues)** (batched fixes may be published occasionally), or fork and adapt the MIT-licensed Typst template freely.
 
 <details>
 <summary>📈 Star History</summary>

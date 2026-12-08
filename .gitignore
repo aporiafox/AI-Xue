@@ -1,5 +1,7 @@
 # 本地大体积历史草稿与临时渲染产物（不纳入 Git 版本库，成品 PDF 请传至 GitHub Releases）
 output/
+# 本地发行前历史版本演进归档（不纳入 Git 版本库）
+_archive/
 # 本地对外宣发文案与配图包（不纳入公开仓库）
 promo/
 backup_v10_text/

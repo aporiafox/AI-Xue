@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 # ============================================================================
 # 全局出版印刷色板与字体规范（暖纸底无缝融入 · 双册严格分色）
 # ============================================================================
-OUT_DIR = Path(r"c:\Users\admin\Desktop\AI学教材\assets\diagrams")
+OUT_DIR = Path(__file__).resolve().parent.parent / "assets" / "diagrams"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 BG_PAPER   = "#FFFDF9"   # 教科书暖纸面底色（全画布无缝外底）

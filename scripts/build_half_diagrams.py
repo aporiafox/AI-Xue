@@ -16,7 +16,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Arc, Polygon
 import numpy as np
 from PIL import Image
 
-OUT_DIR = Path(r"c:\Users\admin\Desktop\AI学教材\assets\diagrams")
+OUT_DIR = Path(__file__).resolve().parent.parent / "assets" / "diagrams"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 # 统一视觉色板（严格无外框、无投影、暖纸融底）

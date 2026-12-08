@@ -426,8 +426,8 @@ def main():
     args = parser.parse_args()
 
     os.makedirs(PRINT_DIR, exist_ok=True)
-    gs_exe = find_exe(["mgs", "gswin64c", "gs"], [r"C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64\mgs.EXE"])
-    pdfinfo_exe = find_exe(["pdfinfo"], [r"C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdfinfo.EXE"])
+    gs_exe = find_exe(["mgs", "gswin64c", "gs"], [os.path.expandvars(r"%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\mgs.EXE")])
+    pdfinfo_exe = find_exe(["pdfinfo"], [os.path.expandvars(r"%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\pdfinfo.EXE")])
 
     v1_int_out = os.path.join(PRINT_DIR, "01_AI学_必修第一册_内页_正16开_96P.pdf")
     v1_cov_out = os.path.join(PRINT_DIR, f"02_AI学_必修第一册_展开封面_正16开_80g书脊{args.spine_v1:.1f}mm_含3mm出血.pdf")

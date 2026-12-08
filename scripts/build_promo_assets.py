@@ -29,7 +29,7 @@ BORDER_WARM = (224, 216, 202)
 def find_pdftoppm() -> str:
     candidates = [
         shutil.which("pdftoppm"),
-        r"C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64\pdftoppm.EXE",
+        os.path.expandvars(r"%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\pdftoppm.EXE"),
     ]
     for c in candidates:
         if c and os.path.exists(c):

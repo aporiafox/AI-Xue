@@ -24,7 +24,7 @@ TARGETS = [
 
 def find_gs() -> str:
     candidates = [
-        r"C:\Users\admin\AppData\Local\Programs\MiKTeX\miktex\bin\x64\mgs.EXE",
+        os.path.expandvars(r"%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\mgs.EXE"),
         shutil.which("mgs"),
         shutil.which("gswin64c"),
         shutil.which("gs"),
