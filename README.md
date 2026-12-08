@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/github/stars/aporiafox/AI-Xue?style=flat-square&color=8C5E22&label=Stars" alt="GitHub Stars" />
+  <img src="https://img.shields.io/github/downloads/aporiafox/AI-Xue/total?style=flat-square&color=2C6485&label=PDF%20Downloads" alt="PDF Downloads" />
   <img src="https://img.shields.io/badge/Version-v1.0.0-8C5E22?style=flat-square" alt="Version v1.0.0" />
   <img src="https://img.shields.io/badge/Pages-178%20Pages%20(Vol%201%20%2B%20Vol%202)-2C6485?style=flat-square" alt="178 Pages" />
   <img src="https://img.shields.io/badge/Content%20License-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square" alt="CC BY-NC-SA 4.0" />
@@ -82,6 +84,9 @@ python scripts/build_release.py
 # 3. 如需重绘拆分高清原理图（输出至 assets/diagrams/）
 python scripts/build_split_diagrams_v1.py
 python scripts/build_split_diagrams_v2.py
+
+# 4. 生成正 16 开（185×260 mm）无线胶装实体印刷专版（含奇偶订口补偿、竖排书脊与封底二维码，输出至 output/print_16k/）
+python scripts/build_print_16k.py
 ```
 
 ---
@@ -113,3 +118,12 @@ python scripts/build_split_diagrams_v2.py
 ## 六、维护状态说明
 
 本套教材 `v1.0.0` 为完整定稿版。编写者目前为在校学生，日常学业优先，**暂无长期高频维护或实时回复私信的计划**；如果你在阅读中发现错别字、公式笔误或有教学使用反馈，欢迎统一留在 **[Issues 勘误与交流集中帖](https://github.com/aporiafox/AI-Xue/issues)**，攒够一批后会不定期打包修订。也非常欢迎各位老师、同学与开发者在遵守对应开源协议的前提下直接 Fork 改编！
+
+<details>
+<summary>📈 项目 Star 增长趋势（Star History）</summary>
+<p align="center">
+  <a href="https://star-history.com/#aporiafox/AI-Xue&Date">
+    <img src="https://api.star-history.com/svg?repos=aporiafox/AI-Xue&type=Date" width="82%" alt="Star History Chart" />
+  </a>
+</p>
+</details>

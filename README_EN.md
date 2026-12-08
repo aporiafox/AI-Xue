@@ -5,6 +5,8 @@
 </p>
 
 <p align="center">
+  <img src="https://img.shields.io/github/stars/aporiafox/AI-Xue?style=flat-square&color=8C5E22&label=Stars" alt="GitHub Stars" />
+  <img src="https://img.shields.io/github/downloads/aporiafox/AI-Xue/total?style=flat-square&color=2C6485&label=PDF%20Downloads" alt="PDF Downloads" />
   <img src="https://img.shields.io/badge/Version-v1.0.0-8C5E22?style=flat-square" alt="Version v1.0.0" />
   <img src="https://img.shields.io/badge/Pages-178%20Pages%20(Vol%201%20%2B%20Vol%202)-2C6485?style=flat-square" alt="178 Pages" />
   <img src="https://img.shields.io/badge/Content%20License-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square" alt="CC BY-NC-SA 4.0" />
@@ -61,6 +63,7 @@
   pip install typst matplotlib pillow numpy
   python scripts/build_fast.py       # Fast compile (~2-3s) into output/
   python scripts/build_release.py    # 300 DPI Ghostscript-compressed release PDFs
+  python scripts/build_print_16k.py  # Print-ready 16K (185x260mm) paperback bundle with spine & QR
   ```
 - **Reuse the Typst Textbook Theme (MIT)**: Check out [`template/renjiao-theme.typ`](template/renjiao-theme.typ) for margin annotations, notched theorem boxes, custom SVG section badges, and split half-column layouts.
 
@@ -78,3 +81,12 @@
 ## Maintenance Status
 
 `v1.0.0` is a complete, finalized release. As a full-time student, the author does not plan active ongoing maintenance or rapid issue turnaround. Feel free to leave errata or classroom feedback in [GitHub Issues](https://github.com/aporiafox/AI-Xue/issues) (batched fixes may be published occasionally), or fork and adapt the MIT-licensed Typst template freely.
+
+<details>
+<summary>📈 Star History</summary>
+<p align="center">
+  <a href="https://star-history.com/#aporiafox/AI-Xue&Date">
+    <img src="https://api.star-history.com/svg?repos=aporiafox/AI-Xue&type=Date" width="82%" alt="Star History Chart" />
+  </a>
+</p>
+</details>

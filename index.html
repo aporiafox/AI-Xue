@@ -194,13 +194,14 @@
       font-size: 0.96rem;
     }
 
-    /* Interactive Labs */
+    /* Interactive Labs (3 on row 1, 2 wider on row 2 via 6-col grid) */
     .labs-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 20px;
     }
     .lab-card {
+      grid-column: span 2;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
@@ -209,6 +210,21 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
+    }
+    .lab-card.wide {
+      grid-column: span 3;
+    }
+    .code-box {
+      background: var(--paper-warm);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.80rem;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--ink);
     }
     .lab-tag {
       display: inline-block;
@@ -368,6 +384,9 @@
       .hero-grid, .labs-grid, .spread-grid, .footer-grid {
         grid-template-columns: 1fr;
       }
+      .lab-card, .lab-card.wide {
+        grid-column: auto;
+      }
     }
   </style>
 </head>
@@ -381,6 +400,7 @@
       <nav class="nav-links">
         <a href="#labs">互动微定理实验</a>
         <a href="#preview">双册内页预览</a>
+        <a href="#cite">引用与自印</a>
         <a href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener">下载 PDF</a>
         <a href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">GitHub 源码</a>
       </nav>
@@ -430,7 +450,7 @@
         <div class="sec-head">
           <div class="sec-kicker">Interactive Micro-Theorems</div>
           <h2>互动微定理实验室（下册核心公式在线体验）</h2>
-          <p class="sec-sub">无需高数与微积分，拖动滑块，亲眼验证《AI学 · 必修第二册》里三个最反直觉的高中数学结论。</p>
+          <p class="sec-sub">无需高数与微积分，拖动滑块，亲眼验证《AI学 · 必修第二册》里五个最反直觉的高中数学结论。</p>
         </div>
 
         <div class="labs-grid">
@@ -518,6 +538,61 @@
             <div id="lab3-bars" class="viz-box"></div>
             <div id="lab3-status" class="status-box"></div>
           </article>
+
+          <!-- Lab 4: Quadratic Attention & MLA KV Compression -->
+          <article class="lab-card wide">
+            <span class="lab-tag">下册第 2 章 · 预填充墙与 MLA</span>
+            <h3>注意力二次方算力墙 &amp; KV 压缩对比</h3>
+            <div class="lab-formula">
+              C<sub>attn</sub> = O(L&sup2;d)，&nbsp;M<sub>KV</sub>(L) = 2 b n<sub>layers</sub> n<sub>kv</sub> d<sub>h</sub> L
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>上下文长度 L（千词元 k tokens）</span>
+                <span id="lab4-l-val">32k</span>
+              </div>
+              <input id="lab4-l" type="range" min="2" max="128" step="2" value="32" />
+            </div>
+            <div class="viz-box">
+              <svg viewBox="0 0 280 120" width="100%" aria-label="注意力二次方算力曲线">
+                <line x1="28" y1="102" x2="262" y2="102" stroke="#B7AEA0" stroke-width="1" />
+                <line x1="28" y1="12" x2="28" y2="102" stroke="#B7AEA0" stroke-width="1" />
+                <path id="lab4-curve" fill="none" stroke="#8C5E22" stroke-width="2.4" />
+                <circle id="lab4-dot" r="5" fill="#B9382C" />
+                <text x="145" y="115" text-anchor="middle" font-size="10" fill="#5F6368">上下文长度 L：2k &rarr; 128k</text>
+              </svg>
+              <div id="lab4-bars" style="margin-top:8px;"></div>
+            </div>
+            <div id="lab4-status" class="status-box"></div>
+          </article>
+
+          <!-- Lab 5: Human-AI Net Time-Saving Threshold -->
+          <article class="lab-card wide">
+            <span class="lab-tag">下册第 8 章 · 定理 8.3</span>
+            <h3>人机协作净省时边界（反生产力陷阱）</h3>
+            <div class="lab-formula">
+              &Delta;T = h &minus; (g + v) &gt; 0 &hArr; v &lt; h &minus; g
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span>纯人工独立完成耗时 h（分钟）</span>
+                <span id="lab5-h-val">60 分钟</span>
+              </div>
+              <input id="lab5-h" type="range" min="10" max="180" step="2" value="60" />
+              <div class="control-label" style="margin-top:4px;">
+                <span>AI 提示与生成耗时 g（分钟）</span>
+                <span id="lab5-g-val">8 分钟</span>
+              </div>
+              <input id="lab5-g" type="range" min="1" max="30" step="1" value="8" />
+              <div class="control-label" style="margin-top:4px;">
+                <span>人工核查与返工耗时 v（分钟）</span>
+                <span id="lab5-v-val">35 分钟</span>
+              </div>
+              <input id="lab5-v" type="range" min="0" max="150" step="1" value="35" />
+            </div>
+            <div id="lab5-bars" class="viz-box"></div>
+            <div id="lab5-status" class="status-box"></div>
+          </article>
         </div>
       </div>
     </section>
@@ -567,6 +642,52 @@
               <li>第 5–6 章：迎合奖励反超、对齐税、Pass@k 与三模型表决劣化定理</li>
               <li>第 7–8 章：平均池化丢失、扩散守恒、绿名单水印与人机净省时边界</li>
             </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="cite">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">Citation &amp; Print Edition</div>
+          <h2>规范引用与正 16 开实体装订</h2>
+          <p class="sec-sub">欢迎中学/高校课程参考引用，也欢迎按以下脚本一键导出 185 &times; 260 mm 无线胶装印刷专版。</p>
+        </div>
+
+        <div class="spread-grid">
+          <article class="spread-card">
+            <div class="spread-head">
+              <strong>学术 / 课程规范引用（BibTeX）</strong>
+              <button id="copy-bib-btn" type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:0.82rem;">
+                一键复制 BibTeX
+              </button>
+            </div>
+            <pre id="bibtex-block" class="code-box">@book{gao2026aixue,
+  title     = {《AI学》（必修第一册 · 上册 / 必修第二册 · 下册）},
+  author    = {Gao, Jiankun},
+  year      = {2026},
+  publisher = {GitHub Open-Source Release (aporiafox/AI-Xue)},
+  url       = {https://github.com/aporiafox/AI-Xue}
+}</pre>
+            <p style="margin:10px 0 0;font-size:0.86rem;color:var(--muted);">
+              中文引用：高健坤. 《AI学》——普通高中人工智能通识课程实验教科书（上、下两册）[Z]. GitHub (aporiafox/AI-Xue), 2026.
+            </p>
+          </article>
+
+          <article class="spread-card">
+            <div class="spread-head">
+              <strong>正 16 开实体胶装自印专版生成</strong>
+              <span class="pill gold">185 &times; 260 mm · 3mm 出血</span>
+            </div>
+            <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+              仓库内置 <code>scripts/build_print_16k.py</code>，可直接从双册生成送印厂的奇偶页订口补偿内页，以及含竖排书脊和封底 GitHub 二维码的三合一展开封面：
+            </p>
+            <pre class="code-box"># 按默认 80g 双胶纸书脊生成印厂交付包（输出至 output/print_16k/）
+python scripts/build_print_16k.py
+
+# 若印厂打样后实测书脊有微差，可秒级重调：
+python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           </article>
         </div>
       </div>
@@ -727,6 +848,138 @@
       }
       tSlider.addEventListener("input", updateLab3);
       updateLab3();
+
+      // Lab 4: Quadratic Attention & MLA KV Cache
+      const lSlider = document.getElementById("lab4-l");
+      const lVal = document.getElementById("lab4-l-val");
+      const lab4Curve = document.getElementById("lab4-curve");
+      const lab4Dot = document.getElementById("lab4-dot");
+      const lab4Bars = document.getElementById("lab4-bars");
+      const lab4Status = document.getElementById("lab4-status");
+
+      function map4X(L) { return 28 + ((L - 2) / 126) * 234; }
+      function map4Y(L) { return 102 - Math.pow(L / 128, 2) * 88; }
+
+      const pts4 = [];
+      for (let L = 2; L <= 128; L += 2) {
+        pts4.push((L === 2 ? "M" : "L") + map4X(L).toFixed(1) + "," + map4Y(L).toFixed(1));
+      }
+      lab4Curve.setAttribute("d", pts4.join(" "));
+
+      function updateLab4() {
+        const L = parseFloat(lSlider.value);
+        lVal.textContent = L + "k";
+        lab4Dot.setAttribute("cx", map4X(L).toFixed(1));
+        lab4Dot.setAttribute("cy", map4Y(L).toFixed(1));
+
+        const attnMult = Math.pow(L / 2, 2);
+        const mhaGB = (L * 0.50).toFixed(1);
+        const gqaGB = (L * 0.0625).toFixed(2);
+        const mlaGB = (L * 0.04).toFixed(2);
+        const mhaPct = ((L / 128) * 100).toFixed(1);
+        const gqaPct = ((L / 128) * 12.5).toFixed(1);
+        const mlaPct = ((L / 128) * 8.0).toFixed(1);
+
+        lab4Bars.innerHTML = [
+          { name: "标准 MHA", val: mhaGB + " GB", pct: mhaPct, bg: "#B9382C" },
+          { name: "GQA-8", val: gqaGB + " GB", pct: gqaPct, bg: "#8C5E22" },
+          { name: "MLA 压缩", val: mlaGB + " GB", pct: mlaPct, bg: "#2C6485" }
+        ].map(function (row) {
+          return (
+            '<div class="bar-row" style="grid-template-columns:66px 1fr 64px;">' +
+              '<span>' + row.name + '</span>' +
+              '<div class="bar-track"><div class="bar-fill" style="width:' + row.pct + '%;background:' + row.bg + ';"></div></div>' +
+              '<span style="text-align:right;font-variant-numeric:tabular-nums;">' + row.val + '</span>' +
+            '</div>'
+          );
+        }).join("");
+
+        lab4Status.className = attnMult >= 1024 ? "status-box danger" : "status-box";
+        lab4Status.innerHTML =
+          "相比 2k 上下文，长度扩至 <strong>" + L + "k</strong> 时自注意力配对算力暴涨 <strong>" + attnMult.toLocaleString() + "&times;</strong>；采用 MLA 低秩潜向量可将 KV 显存压至标准 MHA 的约 <strong>8%</strong>。";
+      }
+      lSlider.addEventListener("input", updateLab4);
+      updateLab4();
+
+      // Lab 5: Human-AI Net Time-Saving Threshold
+      const hSlider = document.getElementById("lab5-h");
+      const gSlider = document.getElementById("lab5-g");
+      const vSlider = document.getElementById("lab5-v");
+      const hVal = document.getElementById("lab5-h-val");
+      const gVal = document.getElementById("lab5-g-val");
+      const vVal = document.getElementById("lab5-v-val");
+      const lab5Bars = document.getElementById("lab5-bars");
+      const lab5Status = document.getElementById("lab5-status");
+
+      function updateLab5() {
+        const h = parseFloat(hSlider.value);
+        const g = parseFloat(gSlider.value);
+        const v = parseFloat(vSlider.value);
+        hVal.textContent = h + " 分钟";
+        gVal.textContent = g + " 分钟";
+        vVal.textContent = v + " 分钟";
+
+        const aiTotal = g + v;
+        const deltaT = h - aiTotal;
+        const maxScale = Math.max(h, aiTotal, 1);
+        const hPct = ((h / maxScale) * 100).toFixed(1);
+        const gPct = ((g / maxScale) * 100).toFixed(1);
+        const vPct = ((v / maxScale) * 100).toFixed(1);
+
+        lab5Bars.innerHTML =
+          '<div class="bar-row" style="grid-template-columns:72px 1fr 64px;">' +
+            '<span>纯人工 h</span>' +
+            '<div class="bar-track"><div class="bar-fill" style="width:' + hPct + '%;background:#8C5E22;"></div></div>' +
+            '<span style="text-align:right;">' + h + ' 分</span>' +
+          '</div>' +
+          '<div class="bar-row" style="grid-template-columns:72px 1fr 64px;">' +
+            '<span>人机 g+v</span>' +
+            '<div class="bar-track" style="display:flex;">' +
+              '<div style="height:100%;width:' + gPct + '%;background:#2C6485;"></div>' +
+              '<div style="height:100%;width:' + vPct + '%;background:' + (deltaT > 0 ? '#4E8B63' : '#B9382C') + ';"></div>' +
+            '</div>' +
+            '<span style="text-align:right;">' + aiTotal + ' 分</span>' +
+          '</div>';
+
+        if (deltaT > 0) {
+          const savePct = ((deltaT / h) * 100).toFixed(1);
+          lab5Status.className = "status-box ok";
+          lab5Status.innerHTML =
+            "<strong>&Delta;T = +" + deltaT + " 分钟</strong>（净提效 <strong>" + savePct + "%</strong>）：核查耗时低于红线 h &minus; g = " + (h - g) + " 分钟，协作处于正收益区间。";
+        } else {
+          lab5Status.className = "status-box danger";
+          lab5Status.innerHTML =
+            "<strong>&Delta;T = " + deltaT + " 分钟</strong>：核查返工 v 已超过临界红线 h &minus; g = " + Math.max(0, h - g) + " 分钟，坠入“越用 AI 越慢”的反生产力陷阱！";
+        }
+      }
+      hSlider.addEventListener("input", updateLab5);
+      gSlider.addEventListener("input", updateLab5);
+      vSlider.addEventListener("input", updateLab5);
+      updateLab5();
+
+      // Copy BibTeX
+      const copyBtn = document.getElementById("copy-bib-btn");
+      const bibBlock = document.getElementById("bibtex-block");
+      if (copyBtn && bibBlock) {
+        copyBtn.addEventListener("click", function () {
+          const txt = bibBlock.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              copyBtn.textContent = "已复制 ✓";
+              setTimeout(function () { copyBtn.textContent = "一键复制 BibTeX"; }, 2000);
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = txt;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            copyBtn.textContent = "已复制 ✓";
+            setTimeout(function () { copyBtn.textContent = "一键复制 BibTeX"; }, 2000);
+          }
+        });
+      }
 
       // Lightbox
       const lb = document.getElementById("lightbox");
