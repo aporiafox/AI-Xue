@@ -1,7 +1,7 @@
 # AI-Xue (《AI学》) — An Open-Source High-School AI Literacy Textbook (Vol. 1 & Vol. 2)
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://aporiafox.github.io/AI-Xue/">Interactive Preview & Math Labs</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">Download PDFs (v1.0.0)</a>
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://aporiafox.github.io/AI-Xue/?lang=en">Interactive Preview & Math Labs</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">Download PDFs (v1.0.0)</a>
 </p>
 
 <p align="center">
@@ -35,7 +35,7 @@
 
 - **89 numbered figures & diagrams** (including 31 custom single-panel Matplotlib technical plots and a panoramic *Last Supper*-style 1+12 model genealogy illustration).
 - Both print-grade **300 DPI PDFs** are optimized to **~10 MB** (`10.71 MB` for Vol. 1; `5.84 MB` for Vol. 2) for instant sharing and classroom printing.
-- Includes an **[Interactive Micro-Theorem Web Lab](https://aporiafox.github.io/AI-Xue/)** (pure HTML/JS/SVG) where readers can play with the 3-model voting trap, sycophancy balance, and Softmax temperature dice directly in the browser.
+- Includes an **[Interactive Micro-Theorem Web Lab](https://aporiafox.github.io/AI-Xue/?lang=en)** (pure HTML/JS/SVG, EN/ZH switchable) where readers can play with 5 core bounds directly in the browser: the 3-model voting trap, sycophancy reversal balance, Softmax temperature dice, quadratic attention vs. MLA compression, and the human-AI net time-saving threshold.
 
 ---
 

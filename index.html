@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《AI学》—— 开源双册高中人工智能通识实验教科书 & 互动数学实验站</title>
+  <title>《AI学》/ AI-Xue — Open-Source High-School AI Literacy Textbook &amp; Interactive Math Labs</title>
   <style>
     :root {
       --paper: #FFFDF9;
@@ -72,12 +72,25 @@
     }
     .nav-links {
       display: flex;
-      gap: 18px;
+      align-items: center;
+      gap: 16px;
       font-size: 0.92rem;
       flex-wrap: wrap;
     }
     .nav-links a { color: var(--muted); font-weight: 500; }
     .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .lang-btn {
+      cursor: pointer;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--blue-line);
+      background: var(--blue-soft);
+      color: var(--blue);
+      font-weight: 700;
+      font-size: 0.80rem;
+      transition: background 0.15s ease;
+    }
+    .lang-btn:hover { background: #DFEEF8; }
 
     .container {
       max-width: 1120px;
@@ -292,7 +305,7 @@
     }
     .bar-row {
       display: grid;
-      grid-template-columns: 54px 1fr 48px;
+      grid-template-columns: 60px 1fr 52px;
       align-items: center;
       gap: 8px;
       margin: 6px 0;
@@ -395,14 +408,15 @@
     <div class="topbar-inner">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>《AI学》开源实验教科书</span>
+        <span data-i18n="brand">《AI学》开源实验教科书</span>
       </div>
       <nav class="nav-links">
-        <a href="#labs">互动微定理实验</a>
-        <a href="#preview">双册内页预览</a>
-        <a href="#cite">引用与自印</a>
-        <a href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener">下载 PDF</a>
-        <a href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">GitHub 源码</a>
+        <a href="#labs" data-i18n="navLabs">互动微定理实验</a>
+        <a href="#preview" data-i18n="navPreview">双册内页预览</a>
+        <a href="#cite" data-i18n="navCite">引用与自印</a>
+        <a href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener" data-i18n="navDownload">下载 PDF</a>
+        <a href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener" data-i18n="navGitHub">GitHub 源码</a>
+        <button id="lang-toggle" type="button" class="lang-btn" aria-label="Switch language">EN</button>
       </nav>
     </div>
   </header>
@@ -412,25 +426,25 @@
       <div class="container hero-grid">
         <div>
           <div class="badge-row">
-            <span class="pill gold">必修第一册 · 97 页</span>
-            <span class="pill blue">必修第二册 · 81 页</span>
-            <span class="pill">CC BY-NC-SA 4.0 + MIT 模板</span>
+            <span class="pill gold" data-i18n="pillVol1">必修第一册 · 97 页</span>
+            <span class="pill blue" data-i18n="pillVol2">必修第二册 · 81 页</span>
+            <span class="pill" data-i18n="pillLic">CC BY-NC-SA 4.0 + MIT 模板</span>
           </div>
-          <h1>《AI学》：高中生也能算懂的<br />人工智能通识教科书</h1>
-          <p class="hero-desc">
+          <h1 data-i18n="heroTitle">《AI学》：高中生也能算懂的<br />人工智能通识教科书</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
             采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册<strong>只用高中向量、指对数、集合与二项分布</strong>，手推 20 条大模型底层微定理。
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener">
+            <a class="btn btn-primary" href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener" data-i18n="btnPdf">
               下载双册 300 DPI PDF (v1.0.0)
             </a>
-            <a class="btn btn-secondary" href="https://pan.quark.cn/s/c52d03f90651" target="_blank" rel="noopener">
+            <a class="btn btn-secondary" href="https://pan.quark.cn/s/c52d03f90651" target="_blank" rel="noopener" data-i18n="btnQuark">
               夸克网盘直达
             </a>
-            <a class="btn btn-secondary" href="https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026" target="_blank" rel="noopener">
+            <a class="btn btn-secondary" href="https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026" target="_blank" rel="noopener" data-i18n="btnBaidu">
               百度网盘直达（提取码 2026）
             </a>
-            <a class="btn btn-secondary" href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener">
+            <a class="btn btn-secondary" href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener" data-i18n="btnRepo">
               查看 Typst 源码与模板
             </a>
           </div>
@@ -449,27 +463,27 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">Interactive Micro-Theorems</div>
-          <h2>互动微定理实验室（下册核心公式在线体验）</h2>
-          <p class="sec-sub">无需高数与微积分，拖动滑块，亲眼验证《AI学 · 必修第二册》里五个最反直觉的高中数学结论。</p>
+          <h2 data-i18n="labsTitle">互动微定理实验室（下册核心公式在线体验）</h2>
+          <p class="sec-sub" data-i18n="labsSub">无需高数与微积分，拖动滑块，亲眼验证《AI学 · 必修第二册》里五个最反直觉的高中数学结论。</p>
         </div>
 
         <div class="labs-grid">
           <!-- Lab 1: Majority Voting Degradation -->
           <article class="lab-card">
-            <span class="lab-tag">下册第 6 章 · 定理 6.2</span>
-            <h3>三模型多数表决劣化定理</h3>
+            <span class="lab-tag" data-i18n="lab1Tag">下册第 6 章 · 定理 6.2</span>
+            <h3 data-i18n="lab1Title">三模型多数表决劣化定理</h3>
             <div class="lab-formula">
               P<sub>maj</sub>(p) = p&sup2;(3 &minus; 2p)，&nbsp;&Delta; = p(2p &minus; 1)(1 &minus; p)
             </div>
             <div class="control-group">
               <div class="control-label">
-                <span>单模型独立准确率 p</span>
+                <span data-i18n="lab1Label">单模型独立准确率 p</span>
                 <span id="lab1-p-val">0.40</span>
               </div>
               <input id="lab1-p" type="range" min="0.05" max="0.95" step="0.01" value="0.40" />
             </div>
             <div class="viz-box">
-              <svg id="lab1-svg" viewBox="0 0 280 156" width="100%" aria-label="多数表决劣化曲线">
+              <svg id="lab1-svg" viewBox="0 0 280 156" width="100%" aria-label="Majority voting curve">
                 <rect x="28" y="10" width="114" height="122" fill="#FDF0EE" />
                 <rect x="142" y="10" width="114" height="122" fill="#EDF8F1" />
                 <line x1="28" y1="132" x2="256" y2="132" stroke="#B7AEA0" stroke-width="1" />
@@ -480,7 +494,7 @@
                 <line id="lab1-drop" stroke="#8C5E22" stroke-dasharray="2 2" stroke-width="1.2" />
                 <circle id="lab1-dot-single" r="4" fill="#777" />
                 <circle id="lab1-dot-maj" r="5" fill="#2C6485" />
-                <text x="142" y="147" text-anchor="middle" font-size="10" fill="#5F6368">p = 0.50 分水岭</text>
+                <text id="lab1-axis-text" x="142" y="147" text-anchor="middle" font-size="10" fill="#5F6368">p = 0.50 分水岭</text>
               </svg>
             </div>
             <div id="lab1-status" class="status-box"></div>
@@ -488,33 +502,33 @@
 
           <!-- Lab 2: Sycophancy Reversal -->
           <article class="lab-card">
-            <span class="lab-tag">下册第 5 章 · 定理 5.1</span>
-            <h3>迎合奖励反超天平</h3>
+            <span class="lab-tag" data-i18n="lab2Tag">下册第 5 章 · 定理 5.1</span>
+            <h3 data-i18n="lab2Title">迎合奖励反超天平</h3>
             <div class="lab-formula">
               R(y<sub>syco</sub>) &minus; R(y<sub>true</sub>) = r &minus; &Delta;<sub>Q</sub> &gt; 0 &hArr; r &gt; &Delta;<sub>Q</sub>
             </div>
             <div class="control-group">
               <div class="control-label">
-                <span>真话固有优势 &Delta;<sub>Q</sub></span>
+                <span data-i18n="lab2LabelDq">真话固有优势 &Delta;<sub>Q</sub></span>
                 <span id="lab2-dq-val">1.2</span>
               </div>
               <input id="lab2-dq" type="range" min="0.1" max="3.0" step="0.1" value="1.2" />
               <div class="control-label" style="margin-top:4px;">
-                <span>顺耳迎合奖励 r</span>
+                <span data-i18n="lab2LabelR">顺耳迎合奖励 r</span>
                 <span id="lab2-r-val">1.6</span>
               </div>
               <input id="lab2-r" type="range" min="0.0" max="3.5" step="0.1" value="1.6" />
             </div>
             <div class="viz-box">
-              <svg viewBox="0 0 280 132" width="100%" aria-label="迎合奖励反超天平">
+              <svg viewBox="0 0 280 132" width="100%" aria-label="Sycophancy balance">
                 <polygon points="140,86 126,118 154,118" fill="#DED5C6" />
                 <g id="lab2-beam" transform="rotate(0 140 76)">
                   <line x1="42" y1="76" x2="238" y2="76" stroke="#45494E" stroke-width="4" stroke-linecap="round" />
                   <circle cx="140" cy="76" r="5" fill="#8C5E22" />
                   <rect x="26" y="42" width="66" height="26" rx="6" fill="#EDF5FA" stroke="#2C6485" />
-                  <text x="59" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C6485">客观真话</text>
+                  <text id="lab2-svg-truth" x="59" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#2C6485">客观真话</text>
                   <rect x="188" y="42" width="66" height="26" rx="6" fill="#FDF0EE" stroke="#B9382C" />
-                  <text x="221" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9382C">顺耳迎合</text>
+                  <text id="lab2-svg-syco" x="221" y="59" text-anchor="middle" font-size="11" font-weight="bold" fill="#B9382C">顺耳迎合</text>
                 </g>
               </svg>
             </div>
@@ -523,14 +537,14 @@
 
           <!-- Lab 3: Softmax Temperature -->
           <article class="lab-card">
-            <span class="lab-tag">下册第 3 章 · 定理 3.1</span>
-            <h3>Softmax 温度骰子</h3>
+            <span class="lab-tag" data-i18n="lab3Tag">下册第 3 章 · 定理 3.1</span>
+            <h3 data-i18n="lab3Title">Softmax 温度骰子</h3>
             <div class="lab-formula">
               P<sub>1</sub>(T) / P<sub>2</sub>(T) = e<sup>(z<sub>1</sub> &minus; z<sub>2</sub>) / T</sup>
             </div>
             <div class="control-group">
               <div class="control-label">
-                <span>采样温度 T（预设 logits: 4.2, 3.5, 2.6, 1.4, 0.5）</span>
+                <span data-i18n="lab3Label">采样温度 T（logits: 4.2, 3.5, 2.6, 1.4, 0.5）</span>
                 <span id="lab3-t-val">0.70</span>
               </div>
               <input id="lab3-t" type="range" min="0.10" max="2.50" step="0.05" value="0.70" />
@@ -541,25 +555,25 @@
 
           <!-- Lab 4: Quadratic Attention & MLA KV Compression -->
           <article class="lab-card wide">
-            <span class="lab-tag">下册第 2 章 · 预填充墙与 MLA</span>
-            <h3>注意力二次方算力墙 &amp; KV 压缩对比</h3>
+            <span class="lab-tag" data-i18n="lab4Tag">下册第 2 章 · 预填充墙与 MLA</span>
+            <h3 data-i18n="lab4Title">注意力二次方算力墙 &amp; KV 压缩对比</h3>
             <div class="lab-formula">
               C<sub>attn</sub> = O(L&sup2;d)，&nbsp;M<sub>KV</sub>(L) = 2 b n<sub>layers</sub> n<sub>kv</sub> d<sub>h</sub> L
             </div>
             <div class="control-group">
               <div class="control-label">
-                <span>上下文长度 L（千词元 k tokens）</span>
+                <span data-i18n="lab4Label">上下文长度 L（千词元 k tokens）</span>
                 <span id="lab4-l-val">32k</span>
               </div>
               <input id="lab4-l" type="range" min="2" max="128" step="2" value="32" />
             </div>
             <div class="viz-box">
-              <svg viewBox="0 0 280 120" width="100%" aria-label="注意力二次方算力曲线">
+              <svg viewBox="0 0 280 120" width="100%" aria-label="Quadratic attention curve">
                 <line x1="28" y1="102" x2="262" y2="102" stroke="#B7AEA0" stroke-width="1" />
                 <line x1="28" y1="12" x2="28" y2="102" stroke="#B7AEA0" stroke-width="1" />
                 <path id="lab4-curve" fill="none" stroke="#8C5E22" stroke-width="2.4" />
                 <circle id="lab4-dot" r="5" fill="#B9382C" />
-                <text x="145" y="115" text-anchor="middle" font-size="10" fill="#5F6368">上下文长度 L：2k &rarr; 128k</text>
+                <text id="lab4-axis-text" x="145" y="115" text-anchor="middle" font-size="10" fill="#5F6368">上下文长度 L：2k &rarr; 128k</text>
               </svg>
               <div id="lab4-bars" style="margin-top:8px;"></div>
             </div>
@@ -568,25 +582,25 @@
 
           <!-- Lab 5: Human-AI Net Time-Saving Threshold -->
           <article class="lab-card wide">
-            <span class="lab-tag">下册第 8 章 · 定理 8.3</span>
-            <h3>人机协作净省时边界（反生产力陷阱）</h3>
+            <span class="lab-tag" data-i18n="lab5Tag">下册第 8 章 · 定理 8.3</span>
+            <h3 data-i18n="lab5Title">人机协作净省时边界（反生产力陷阱）</h3>
             <div class="lab-formula">
               &Delta;T = h &minus; (g + v) &gt; 0 &hArr; v &lt; h &minus; g
             </div>
             <div class="control-group">
               <div class="control-label">
-                <span>纯人工独立完成耗时 h（分钟）</span>
-                <span id="lab5-h-val">60 分钟</span>
+                <span data-i18n="lab5LabelH">纯人工独立完成耗时 h（分钟）</span>
+                <span id="lab5-h-val">60</span>
               </div>
               <input id="lab5-h" type="range" min="10" max="180" step="2" value="60" />
               <div class="control-label" style="margin-top:4px;">
-                <span>AI 提示与生成耗时 g（分钟）</span>
-                <span id="lab5-g-val">8 分钟</span>
+                <span data-i18n="lab5LabelG">AI 提示与生成耗时 g（分钟）</span>
+                <span id="lab5-g-val">8</span>
               </div>
               <input id="lab5-g" type="range" min="1" max="30" step="1" value="8" />
               <div class="control-label" style="margin-top:4px;">
-                <span>人工核查与返工耗时 v（分钟）</span>
-                <span id="lab5-v-val">35 分钟</span>
+                <span data-i18n="lab5LabelV">人工核查与返工耗时 v（分钟）</span>
+                <span id="lab5-v-val">35</span>
               </div>
               <input id="lab5-v" type="range" min="0" max="150" step="1" value="35" />
             </div>
@@ -601,15 +615,15 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">Inside The Textbook</div>
-          <h2>双册体系与内页精选（点击图片可放大）</h2>
-          <p class="sec-sub">全套共计 178 页、89 幅编号图表，每章均配有「探究·实践」双轨实验与「练习与应用」参考答案。</p>
+          <h2 data-i18n="prevTitle">双册体系与内页精选（点击图片可放大）</h2>
+          <p class="sec-sub" data-i18n="prevSub">全套共计 178 页、89 幅编号图表，每章均配有「探究·实践」双轨实验与「练习与应用」参考答案。</p>
         </div>
 
         <div class="spread-grid">
           <article class="spread-card">
             <div class="spread-head">
-              <strong>必修 第一册（上册 · 97 页）</strong>
-              <span class="pill gold">谱系 · 风格指纹 · 协作</span>
+              <strong data-i18n="vol1Head">必修 第一册（上册 · 97 页）</strong>
+              <span class="pill gold" data-i18n="vol1Pill">谱系 · 风格指纹 · 协作</span>
             </div>
             <img
               src="./assets/preview/vol1_spreads.jpg"
@@ -618,17 +632,17 @@
               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
             />
             <ul class="ch-list">
-              <li>第 1–2 章：Transformer 演进树、壳核剥离探针、五家“晚安”风格指纹</li>
-              <li>第 3–4 章：MoE 稀疏激活、长思考走神边界、长上下文“腰部盲区”</li>
-              <li>第 5–6 章：开放权重显存、中文分词税、实时语音与音画同源 DiT</li>
-              <li>第 7–8 章：智能体最小权限护栏、幻觉查证与“第 0 号样本”著作权</li>
+              <li data-i18n="v1c1">第 1–2 章：Transformer 演进树、壳核剥离探针、五家“晚安”风格指纹</li>
+              <li data-i18n="v1c2">第 3–4 章：MoE 稀疏激活、长思考走神边界、长上下文“腰部盲区”</li>
+              <li data-i18n="v1c3">第 5–6 章：开放权重显存、中文分词税、实时语音与音画同源 DiT</li>
+              <li data-i18n="v1c4">第 7–8 章：智能体最小权限护栏、幻觉查证与“第 0 号样本”著作权</li>
             </ul>
           </article>
 
           <article class="spread-card">
             <div class="spread-head">
-              <strong>必修 第二册（下册 · 81 页）</strong>
-              <span class="pill blue">向量 · 概率 · 不等式</span>
+              <strong data-i18n="vol2Head">必修 第二册（下册 · 81 页）</strong>
+              <span class="pill blue" data-i18n="vol2Pill">向量 · 概率 · 不等式</span>
             </div>
             <img
               src="./assets/preview/vol2_spreads.jpg"
@@ -637,10 +651,10 @@
               onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
             />
             <ul class="ch-list">
-              <li>第 1–2 章：BPE 膨胀率、球面弦长恒等式、凸组合有界性与 MLA 压缩</li>
-              <li>第 3–4 章：温度分差缩放、Top-p 核截断、幂律缩放与 Roofline 屋顶</li>
-              <li>第 5–6 章：迎合奖励反超、对齐税、Pass@k 与三模型表决劣化定理</li>
-              <li>第 7–8 章：平均池化丢失、扩散守恒、绿名单水印与人机净省时边界</li>
+              <li data-i18n="v2c1">第 1–2 章：BPE 膨胀率、球面弦长恒等式、凸组合有界性与 MLA 压缩</li>
+              <li data-i18n="v2c2">第 3–4 章：温度分差缩放、Top-p 核截断、幂律缩放与 Roofline 屋顶</li>
+              <li data-i18n="v2c3">第 5–6 章：迎合奖励反超、对齐税、Pass@k 与三模型表决劣化定理</li>
+              <li data-i18n="v2c4">第 7–8 章：平均池化丢失、扩散守恒、绿名单水印与人机净省时边界</li>
             </ul>
           </article>
         </div>
@@ -651,14 +665,14 @@
       <div class="container">
         <div class="sec-head">
           <div class="sec-kicker">Citation &amp; Print Edition</div>
-          <h2>规范引用与正 16 开实体装订</h2>
-          <p class="sec-sub">欢迎中学/高校课程参考引用，也欢迎按以下脚本一键导出 185 &times; 260 mm 无线胶装印刷专版。</p>
+          <h2 data-i18n="citeTitle">规范引用与正 16 开实体装订</h2>
+          <p class="sec-sub" data-i18n="citeSub">欢迎中学/高校课程参考引用，也欢迎按以下脚本一键导出 185 &times; 260 mm 无线胶装印刷专版。</p>
         </div>
 
         <div class="spread-grid">
           <article class="spread-card">
             <div class="spread-head">
-              <strong>学术 / 课程规范引用（BibTeX）</strong>
+              <strong data-i18n="bibHead">学术 / 课程规范引用（BibTeX）</strong>
               <button id="copy-bib-btn" type="button" class="btn btn-secondary" style="padding:5px 12px;font-size:0.82rem;">
                 一键复制 BibTeX
               </button>
@@ -670,23 +684,23 @@
   publisher = {GitHub Open-Source Release (aporiafox/AI-Xue)},
   url       = {https://github.com/aporiafox/AI-Xue}
 }</pre>
-            <p style="margin:10px 0 0;font-size:0.86rem;color:var(--muted);">
+            <p style="margin:10px 0 0;font-size:0.86rem;color:var(--muted);" data-i18n="bibNote">
               中文引用：高健坤. 《AI学》——普通高中人工智能通识课程实验教科书（上、下两册）[Z]. GitHub (aporiafox/AI-Xue), 2026.
             </p>
           </article>
 
           <article class="spread-card">
             <div class="spread-head">
-              <strong>正 16 开实体胶装自印专版生成</strong>
-              <span class="pill gold">185 &times; 260 mm · 3mm 出血</span>
+              <strong data-i18n="printHead">正 16 开实体胶装自印专版生成</strong>
+              <span class="pill gold" data-i18n="printPill">185 &times; 260 mm · 3mm 出血</span>
             </div>
-            <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);">
+            <p style="margin:0 0 10px;font-size:0.9rem;color:var(--muted);" data-i18n="printDesc">
               仓库内置 <code>scripts/build_print_16k.py</code>，可直接从双册生成送印厂的奇偶页订口补偿内页，以及含竖排书脊和封底 GitHub 二维码的三合一展开封面：
             </p>
-            <pre class="code-box"># 按默认 80g 双胶纸书脊生成印厂交付包（输出至 output/print_16k/）
+            <pre class="code-box"># Print-ready 16K (185x260mm) bundle -> output/print_16k/
 python scripts/build_print_16k.py
 
-# 若印厂打样后实测书脊有微差，可秒级重调：
+# Fine-tune spine thickness after print-shop test proof:
 python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           </article>
         </div>
@@ -697,27 +711,171 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
   <footer>
     <div class="container footer-grid">
       <div>
-        <strong>关于《AI学》与开源协议</strong>
-        <p style="margin:6px 0 0;">
+        <strong data-i18n="footLicHead">关于《AI学》与开源协议</strong>
+        <p style="margin:6px 0 0;" data-i18n="footLicBody">
           教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费共享（欢迎个人阅读、学校课堂免费打印与非商改编，请保留作者署名）；Typst 排版宏库与 Matplotlib 绘图脚本采用 <strong>MIT License</strong> 彻底开源。
         </p>
       </div>
       <div>
-        <strong>协同透明与致谢</strong>
-        <p style="margin:6px 0 0;">
+        <strong data-i18n="footAckHead">协同透明与致谢</strong>
+        <p style="margin:6px 0 0;" data-i18n="footAckBody">
           角色拟人设定致敬 B 站创作者 <strong>ZipZipPipe（胖次狐）</strong>《大AI和小AI们》及 <code>ai-chan-sheets</code> 社区；问题勘误与交流欢迎前往 <a href="https://github.com/aporiafox/AI-Xue/issues" target="_blank" rel="noopener">GitHub Issues</a>。
         </p>
       </div>
     </div>
   </footer>
 
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="图片放大预览">
-    <img id="lightbox-img" src="" alt="放大预览" />
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Image zoom preview">
+    <img id="lightbox-img" src="" alt="Preview" />
   </div>
 
   <script>
     (function () {
-      // Lab 1: Majority voting curve & point
+      const I18N = {
+        zh: {
+          brand: "《AI学》开源实验教科书",
+          navLabs: "互动微定理实验",
+          navPreview: "双册内页预览",
+          navCite: "引用与自印",
+          navDownload: "下载 PDF",
+          navGitHub: "GitHub 源码",
+          langBtn: "EN",
+          pillVol1: "必修第一册 · 97 页",
+          pillVol2: "必修第二册 · 81 页",
+          pillLic: "CC BY-NC-SA 4.0 + MIT 模板",
+          heroTitle: "《AI学》：高中生也能算懂的<br />人工智能通识教科书",
+          heroDesc: "采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册<strong>只用高中向量、指对数、集合与二项分布</strong>，手推 20 条大模型底层微定理。",
+          btnPdf: "下载双册 300 DPI PDF (v1.0.0)",
+          btnQuark: "夸克网盘直达",
+          btnBaidu: "百度网盘直达（提取码 2026）",
+          btnRepo: "查看 Typst 源码与模板",
+          labsTitle: "互动微定理实验室（下册核心公式在线体验）",
+          labsSub: "无需高数与微积分，拖动滑块，亲眼验证《AI学 · 必修第二册》里五个最反直觉的高中数学结论。",
+          lab1Tag: "下册第 6 章 · 定理 6.2",
+          lab1Title: "三模型多数表决劣化定理",
+          lab1Label: "单模型独立准确率 p",
+          lab1Axis: "p = 0.50 分水岭",
+          lab2Tag: "下册第 5 章 · 定理 5.1",
+          lab2Title: "迎合奖励反超天平",
+          lab2LabelDq: "真话固有优势 &Delta;<sub>Q</sub>",
+          lab2LabelR: "顺耳迎合奖励 r",
+          lab2Truth: "客观真话",
+          lab2Syco: "顺耳迎合",
+          lab3Tag: "下册第 3 章 · 定理 3.1",
+          lab3Title: "Softmax 温度骰子",
+          lab3Label: "采样温度 T（logits: 4.2, 3.5, 2.6, 1.4, 0.5）",
+          lab4Tag: "下册第 2 章 · 预填充墙与 MLA",
+          lab4Title: "注意力二次方算力墙 &amp; KV 压缩对比",
+          lab4Label: "上下文长度 L（千词元 k tokens）",
+          lab4Axis: "上下文长度 L：2k \u2192 128k",
+          lab5Tag: "下册第 8 章 · 定理 8.3",
+          lab5Title: "人机协作净省时边界（反生产力陷阱）",
+          lab5LabelH: "纯人工独立完成耗时 h（分钟）",
+          lab5LabelG: "AI 提示与生成耗时 g（分钟）",
+          lab5LabelV: "人工核查与返工耗时 v（分钟）",
+          prevTitle: "双册体系与内页精选（点击图片可放大）",
+          prevSub: "全套共计 178 页、89 幅编号图表，每章均配有「探究·实践」双轨实验与「练习与应用」参考答案。",
+          vol1Head: "必修 第一册（上册 · 97 页）",
+          vol1Pill: "谱系 · 风格指纹 · 协作",
+          v1c1: "第 1–2 章：Transformer 演进树、壳核剥离探针、五家“晚安”风格指纹",
+          v1c2: "第 3–4 章：MoE 稀疏激活、长思考走神边界、长上下文“腰部盲区”",
+          v1c3: "第 5–6 章：开放权重显存、中文分词税、实时语音与音画同源 DiT",
+          v1c4: "第 7–8 章：智能体最小权限护栏、幻觉查证与“第 0 号样本”著作权",
+          vol2Head: "必修 第二册（下册 · 81 页）",
+          vol2Pill: "向量 · 概率 · 不等式",
+          v2c1: "第 1–2 章：BPE 膨胀率、球面弦长恒等式、凸组合有界性与 MLA 压缩",
+          v2c2: "第 3–4 章：温度分差缩放、Top-p 核截断、幂律缩放与 Roofline 屋顶",
+          v2c3: "第 5–6 章：迎合奖励反超、对齐税、Pass@k 与三模型表决劣化定理",
+          v2c4: "第 7–8 章：平均池化丢失、扩散守恒、绿名单水印与人机净省时边界",
+          citeTitle: "规范引用与正 16 开实体装订",
+          citeSub: "欢迎中学/高校课程参考引用，也欢迎按以下脚本一键导出 185 &times; 260 mm 无线胶装印刷专版。",
+          bibHead: "学术 / 课程规范引用（BibTeX）",
+          copyBib: "一键复制 BibTeX",
+          copiedBib: "已复制 \u2713",
+          bibNote: "中文引用：高健坤. 《AI学》——普通高中人工智能通识课程实验教科书（上、下两册）[Z]. GitHub (aporiafox/AI-Xue), 2026.",
+          printHead: "正 16 开实体胶装自印专版生成",
+          printPill: "185 &times; 260 mm · 3mm 出血",
+          printDesc: "仓库内置 <code>scripts/build_print_16k.py</code>，可直接从双册生成送印厂的奇偶页订口补偿内页，以及含竖排书脊和封底 GitHub 二维码的三合一展开封面：",
+          footLicHead: "关于《AI学》与开源协议",
+          footLicBody: "教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费共享（欢迎个人阅读、学校课堂免费打印与非商改编，请保留作者署名）；Typst 排版宏库与 Matplotlib 绘图脚本采用 <strong>MIT License</strong> 彻底开源。",
+          footAckHead: "协同透明与致谢",
+          footAckBody: "角色拟人设定致敬 B 站创作者 <strong>ZipZipPipe（胖次狐）</strong>《大AI和小AI们》及 <code>ai-chan-sheets</code> 社区；问题勘误与交流欢迎前往 <a href=\"https://github.com/aporiafox/AI-Xue/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>。"
+        },
+        en: {
+          brand: "AI-Xue Open Textbook",
+          navLabs: "Interactive Math Labs",
+          navPreview: "Inside Pages",
+          navCite: "Cite & Print",
+          navDownload: "Download PDFs",
+          navGitHub: "GitHub Repo",
+          langBtn: "中文",
+          pillVol1: "Vol. 1 · 97 Pages (Ecosystem)",
+          pillVol2: "Vol. 2 · 81 Pages (High-School Math)",
+          pillLic: "CC BY-NC-SA 4.0 + MIT Template",
+          heroTitle: "AI-Xue: A 178-Page AI Textbook<br />Built Strictly with High-School Math",
+          heroDesc: "Structured like a classic Chinese high-school textbook with 89 figures: Vol. 1 maps modern LLM ecosystems &amp; stylistic fingerprints via 9 illustrated guides; Vol. 2 proves <strong>20 LLM micro-theorems using only vectors, logs, sets &amp; binomial probability</strong>.",
+          btnPdf: "Download 300 DPI PDFs (v1.0.0)",
+          btnQuark: "Quark Drive Mirror",
+          btnBaidu: "Baidu Netdisk (Code: 2026)",
+          btnRepo: "View Typst Source & MIT Theme",
+          labsTitle: "Interactive Micro-Theorem Labs (Vol. 2 Live Demos)",
+          labsSub: "Zero multivariable calculus required. Drag the sliders to verify five counter-intuitive LLM limits from Volume 2.",
+          lab1Tag: "Vol. 2 Ch. 6 · Theorem 6.2",
+          lab1Title: "3-Model Majority Voting Trap",
+          lab1Label: "Single-model accuracy p",
+          lab1Axis: "p = 0.50 threshold",
+          lab2Tag: "Vol. 2 Ch. 5 · Theorem 5.1",
+          lab2Title: "Sycophancy Reward Reversal Balance",
+          lab2LabelDq: "Truth quality margin &Delta;<sub>Q</sub>",
+          lab2LabelR: "Sycophancy bonus r",
+          lab2Truth: "Truth",
+          lab2Syco: "Sycophancy",
+          lab3Tag: "Vol. 2 Ch. 3 · Theorem 3.1",
+          lab3Title: "Softmax Temperature Dice",
+          lab3Label: "Temperature T (logits: 4.2, 3.5, 2.6, 1.4, 0.5)",
+          lab4Tag: "Vol. 2 Ch. 2 · Prefill Wall & MLA",
+          lab4Title: "Quadratic Attention &amp; KV Compression",
+          lab4Label: "Context length L (k tokens)",
+          lab4Axis: "Context length L: 2k \u2192 128k",
+          lab5Tag: "Vol. 2 Ch. 8 · Theorem 8.3",
+          lab5Title: "Human-AI Net Time-Saving Boundary",
+          lab5LabelH: "Human-only time h (min)",
+          lab5LabelG: "AI prompt + generation g (min)",
+          lab5LabelV: "Human review &amp; rework v (min)",
+          prevTitle: "Two-Volume Structure &amp; Page Spreads (Click to Zoom)",
+          prevSub: "178 pages and 89 numbered diagrams in total (Simplified Chinese), complete with hands-on labs and full exercise solutions.",
+          vol1Head: "Volume 1 (上册 · 97 Pages)",
+          vol1Pill: "Taxonomy · Rhetoric · Collaboration",
+          v1c1: "Ch. 1–2: Transformer phylogeny, wrapper vs. base probing, 5-model stylistic fingerprints",
+          v1c2: "Ch. 3–4: MoE sparse routing, reasoning drift, lost-in-the-middle context decay",
+          v1c3: "Ch. 5–6: Open-weight VRAM math, tokenization tax, real-time speech &amp; audio-video DiT",
+          v1c4: "Ch. 7–8: Agent least-privilege guardrails, fact-checking &amp; \"Sample #0\" AI copyright",
+          vol2Head: "Volume 2 (下册 · 81 Pages)",
+          vol2Pill: "Vectors · Probability · Inequalities",
+          v2c1: "Ch. 1–2: BPE inflation, cosine-chord identity, convex-hull attention &amp; MLA",
+          v2c2: "Ch. 3–4: Softmax temperature scaling, Top-p truncation, scaling laws &amp; Roofline",
+          v2c3: "Ch. 5–6: Sycophancy reversal, alignment tax, Pass@k &amp; 3-model voting trap",
+          v2c4: "Ch. 7–8: Mean-pooling order loss, diffusion conservation, watermarks &amp; net time saved",
+          citeTitle: "Citation &amp; 16K Print-Ready Paperback Pipeline",
+          citeSub: "Cite for courses or export a 185 &times; 260 mm print-ready paperback bundle with gutter shift, spine &amp; QR back cover.",
+          bibHead: "Academic / Course Citation (BibTeX)",
+          copyBib: "Copy BibTeX",
+          copiedBib: "Copied \u2713",
+          bibNote: "Recommended citation: Gao, Jiankun. AI-Xue (《AI学》): High-School AI Literacy Experimental Textbook (Vol. 1 &amp; Vol. 2). GitHub (aporiafox/AI-Xue), 2026.",
+          printHead: "16K Paperback Print Bundle Script (MIT)",
+          printPill: "185 &times; 260 mm · 3mm Bleed",
+          printDesc: "Run <code>scripts/build_print_16k.py</code> to generate odd/even gutter-compensated interior PDFs and a full wrap-around spread cover with vertical spine and QR code:",
+          footLicHead: "Dual Open-Source Licensing",
+          footLicBody: "Textbook prose, figures &amp; PDFs are shared under <strong>CC BY-NC-SA 4.0</strong> (free to read, print for classrooms, and adapt non-commercially with attribution); Typst templates &amp; plotting scripts are <strong>MIT-licensed</strong>.",
+          footAckHead: "Transparency &amp; Acknowledgments",
+          footAckBody: "Character mascots pay tribute to Bilibili creator <strong>ZipZipPipe (胖次狐)</strong> and the <code>ai-chan-sheets</code> community. Errata &amp; feedback welcome at <a href=\"https://github.com/aporiafox/AI-Xue/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>."
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      let currentLang = params.get("lang") === "en" ? "en" : "zh";
+
+      // Lab 1 refs
       const pSlider = document.getElementById("lab1-p");
       const pVal = document.getElementById("lab1-p-val");
       const curve = document.getElementById("lab1-curve");
@@ -728,7 +886,6 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
 
       function mapX(p) { return 28 + p * 228; }
       function mapY(y) { return 132 - y * 122; }
-
       const pts = [];
       for (let i = 0; i <= 100; i++) {
         const x = i / 100;
@@ -742,10 +899,7 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const pmaj = p * p * (3 - 2 * p);
         const delta = pmaj - p;
         pVal.textContent = p.toFixed(2);
-
-        const cx = mapX(p);
-        const y1 = mapY(p);
-        const y2 = mapY(pmaj);
+        const cx = mapX(p), y1 = mapY(p), y2 = mapY(pmaj);
         dotSingle.setAttribute("cx", cx.toFixed(1));
         dotSingle.setAttribute("cy", y1.toFixed(1));
         dotMaj.setAttribute("cx", cx.toFixed(1));
@@ -758,23 +912,33 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const pct1 = (p * 100).toFixed(1);
         const pctMaj = (pmaj * 100).toFixed(1);
         const diff = (delta * 100).toFixed(2);
-        if (p < 0.5) {
-          lab1Status.className = "status-box danger";
-          lab1Status.innerHTML =
-            "单模型 <strong>" + pct1 + "%</strong> &rarr; 三票表决 <strong>" + pctMaj + "%</strong>（净变化 <strong>" + diff + "%</strong>）。<br />无核验时，三个弱模型投票反而越投越错！";
-        } else if (Math.abs(p - 0.5) < 0.005) {
-          lab1Status.className = "status-box";
-          lab1Status.innerHTML = "恰好处于 <strong>50.0%</strong> 临界分水岭：三票多数表决与单模型打平。";
+        if (currentLang === "en") {
+          if (p < 0.5) {
+            lab1Status.className = "status-box danger";
+            lab1Status.innerHTML = "Single <strong>" + pct1 + "%</strong> &rarr; 3-Vote <strong>" + pctMaj + "%</strong> (net <strong>" + diff + "%</strong>).<br />Without a verifier, voting makes weak models worse!";
+          } else if (Math.abs(p - 0.5) < 0.005) {
+            lab1Status.className = "status-box";
+            lab1Status.innerHTML = "At the exact <strong>50.0%</strong> threshold: 3-vote ties single model.";
+          } else {
+            lab1Status.className = "status-box ok";
+            lab1Status.innerHTML = "Single <strong>" + pct1 + "%</strong> &rarr; 3-Vote <strong>" + pctMaj + "%</strong> (gain <strong>+" + diff + "%</strong>).<br />Above p = 0.5, independent voting reliably boosts accuracy.";
+          }
         } else {
-          lab1Status.className = "status-box ok";
-          lab1Status.innerHTML =
-            "单模型 <strong>" + pct1 + "%</strong> &rarr; 三票表决 <strong>" + pctMaj + "%</strong>（净增益 <strong>+" + diff + "%</strong>）。<br />越过 0.5 门槛后，独立多数表决才能稳定提分。";
+          if (p < 0.5) {
+            lab1Status.className = "status-box danger";
+            lab1Status.innerHTML = "单模型 <strong>" + pct1 + "%</strong> &rarr; 三票表决 <strong>" + pctMaj + "%</strong>（净变化 <strong>" + diff + "%</strong>）。<br />无核验时，三个弱模型投票反而越投越错！";
+          } else if (Math.abs(p - 0.5) < 0.005) {
+            lab1Status.className = "status-box";
+            lab1Status.innerHTML = "恰好处于 <strong>50.0%</strong> 临界分水岭：三票多数表决与单模型打平。";
+          } else {
+            lab1Status.className = "status-box ok";
+            lab1Status.innerHTML = "单模型 <strong>" + pct1 + "%</strong> &rarr; 三票表决 <strong>" + pctMaj + "%</strong>（净增益 <strong>+" + diff + "%</strong>）。<br />越过 0.5 门槛后，独立多数表决才能稳定提分。";
+          }
         }
       }
       pSlider.addEventListener("input", updateLab1);
-      updateLab1();
 
-      // Lab 2: Sycophancy balance
+      // Lab 2 refs
       const dqSlider = document.getElementById("lab2-dq");
       const rSlider = document.getElementById("lab2-r");
       const dqVal = document.getElementById("lab2-dq-val");
@@ -787,36 +951,42 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const r = parseFloat(rSlider.value);
         dqVal.textContent = dq.toFixed(1);
         rVal.textContent = r.toFixed(1);
-
         const diff = r - dq;
         const angle = Math.max(-14, Math.min(14, diff * 8));
         beam.setAttribute("transform", "rotate(" + angle.toFixed(1) + " 140 76)");
 
-        if (diff > 0.001) {
-          lab2Status.className = "status-box danger";
-          lab2Status.innerHTML =
-            "<strong>r &minus; &Delta;<sub>Q</sub> = +" + diff.toFixed(1) + " &gt; 0</strong>：顺耳加分压过真话优势，诱导提问将让模型顺着错误改口。";
+        if (currentLang === "en") {
+          if (diff > 0.001) {
+            lab2Status.className = "status-box danger";
+            lab2Status.innerHTML = "<strong>r &minus; &Delta;<sub>Q</sub> = +" + diff.toFixed(1) + " &gt; 0</strong>: Sycophancy bonus outweighs truth margin; leading prompts flip the answer.";
+          } else {
+            lab2Status.className = "status-box ok";
+            lab2Status.innerHTML = "<strong>r &minus; &Delta;<sub>Q</sub> = " + diff.toFixed(1) + " &le; 0</strong>: Truth margin holds; model resists user-induced errors.";
+          }
         } else {
-          lab2Status.className = "status-box ok";
-          lab2Status.innerHTML =
-            "<strong>r &minus; &Delta;<sub>Q</sub> = " + diff.toFixed(1) + " &le; 0</strong>：真实质量分差占优，模型倾向顶住诱导、维持客观回答。";
+          if (diff > 0.001) {
+            lab2Status.className = "status-box danger";
+            lab2Status.innerHTML = "<strong>r &minus; &Delta;<sub>Q</sub> = +" + diff.toFixed(1) + " &gt; 0</strong>：顺耳加分压过真话优势，诱导提问将让模型顺着错误改口。";
+          } else {
+            lab2Status.className = "status-box ok";
+            lab2Status.innerHTML = "<strong>r &minus; &Delta;<sub>Q</sub> = " + diff.toFixed(1) + " &le; 0</strong>：真实质量分差占优，模型倾向顶住诱导、维持客观回答。";
+          }
         }
       }
       dqSlider.addEventListener("input", updateLab2);
       rSlider.addEventListener("input", updateLab2);
-      updateLab2();
 
-      // Lab 3: Softmax Temperature
+      // Lab 3 refs
       const tSlider = document.getElementById("lab3-t");
       const tVal = document.getElementById("lab3-t-val");
       const barsWrap = document.getElementById("lab3-bars");
       const lab3Status = document.getElementById("lab3-status");
       const tokens = [
-        { word: "晚安", z: 4.2 },
-        { word: "好梦", z: 3.5 },
-        { word: "早点睡", z: 2.6 },
-        { word: "代码", z: 1.4 },
-        { word: "草莓", z: 0.5 }
+        { zh: "晚安", en: "sleep", z: 4.2 },
+        { zh: "好梦", en: "dream", z: 3.5 },
+        { zh: "早点睡", en: "rest", z: 2.6 },
+        { zh: "代码", en: "code", z: 1.4 },
+        { zh: "草莓", en: "berry", z: 0.5 }
       ];
 
       function updateLab3() {
@@ -830,9 +1000,10 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
 
         barsWrap.innerHTML = tokens.map(function (t, i) {
           const pct = (probs[i] * 100).toFixed(1);
+          const lbl = currentLang === "en" ? t.en : t.zh;
           return (
             '<div class="bar-row">' +
-              '<span>' + t.word + '</span>' +
+              '<span>' + lbl + '</span>' +
               '<div class="bar-track"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
               '<span style="text-align:right;font-variant-numeric:tabular-nums;">' + pct + '%</span>' +
             '</div>'
@@ -842,14 +1013,19 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const ratio = Math.exp((tokens[0].z - tokens[1].z) / T);
         const ratioText = ratio > 999 ? "> 999" : ratio.toFixed(2);
         lab3Status.className = "status-box";
-        lab3Status.innerHTML =
-          "头名“晚安”与次名“好梦”概率比 P<sub>1</sub>/P<sub>2</sub> = <strong>" + ratioText + "</strong>。" +
-          (T <= 0.35 ? "低温下趋近确定性贪心输出。" : T >= 1.5 ? "高温显著拉平长尾，冷门词更易被抽中。" : "中温兼顾主干流畅度与表达多样性。");
+        if (currentLang === "en") {
+          lab3Status.innerHTML =
+            "Top-1 / Top-2 ratio P<sub>1</sub>/P<sub>2</sub> = <strong>" + ratioText + "</strong>. " +
+            (T <= 0.35 ? "Near-greedy deterministic decoding." : T >= 1.5 ? "High T flattens the tail, boosting rare tokens." : "Balanced fluency and diversity.");
+        } else {
+          lab3Status.innerHTML =
+            "头名“晚安”与次名“好梦”概率比 P<sub>1</sub>/P<sub>2</sub> = <strong>" + ratioText + "</strong>。" +
+            (T <= 0.35 ? "低温下趋近确定性贪心输出。" : T >= 1.5 ? "高温显著拉平长尾，冷门词更易被抽中。" : "中温兼顾主干流畅度与表达多样性。");
+        }
       }
       tSlider.addEventListener("input", updateLab3);
-      updateLab3();
 
-      // Lab 4: Quadratic Attention & MLA KV Cache
+      // Lab 4 refs
       const lSlider = document.getElementById("lab4-l");
       const lVal = document.getElementById("lab4-l-val");
       const lab4Curve = document.getElementById("lab4-curve");
@@ -859,7 +1035,6 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
 
       function map4X(L) { return 28 + ((L - 2) / 126) * 234; }
       function map4Y(L) { return 102 - Math.pow(L / 128, 2) * 88; }
-
       const pts4 = [];
       for (let L = 2; L <= 128; L += 2) {
         pts4.push((L === 2 ? "M" : "L") + map4X(L).toFixed(1) + "," + map4Y(L).toFixed(1));
@@ -880,13 +1055,21 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const gqaPct = ((L / 128) * 12.5).toFixed(1);
         const mlaPct = ((L / 128) * 8.0).toFixed(1);
 
-        lab4Bars.innerHTML = [
-          { name: "标准 MHA", val: mhaGB + " GB", pct: mhaPct, bg: "#B9382C" },
-          { name: "GQA-8", val: gqaGB + " GB", pct: gqaPct, bg: "#8C5E22" },
-          { name: "MLA 压缩", val: mlaGB + " GB", pct: mlaPct, bg: "#2C6485" }
-        ].map(function (row) {
+        const rows = currentLang === "en"
+          ? [
+              { name: "Std MHA", val: mhaGB + " GB", pct: mhaPct, bg: "#B9382C" },
+              { name: "GQA-8", val: gqaGB + " GB", pct: gqaPct, bg: "#8C5E22" },
+              { name: "MLA", val: mlaGB + " GB", pct: mlaPct, bg: "#2C6485" }
+            ]
+          : [
+              { name: "标准 MHA", val: mhaGB + " GB", pct: mhaPct, bg: "#B9382C" },
+              { name: "GQA-8", val: gqaGB + " GB", pct: gqaPct, bg: "#8C5E22" },
+              { name: "MLA 压缩", val: mlaGB + " GB", pct: mlaPct, bg: "#2C6485" }
+            ];
+
+        lab4Bars.innerHTML = rows.map(function (row) {
           return (
-            '<div class="bar-row" style="grid-template-columns:66px 1fr 64px;">' +
+            '<div class="bar-row" style="grid-template-columns:68px 1fr 64px;">' +
               '<span>' + row.name + '</span>' +
               '<div class="bar-track"><div class="bar-fill" style="width:' + row.pct + '%;background:' + row.bg + ';"></div></div>' +
               '<span style="text-align:right;font-variant-numeric:tabular-nums;">' + row.val + '</span>' +
@@ -895,13 +1078,17 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         }).join("");
 
         lab4Status.className = attnMult >= 1024 ? "status-box danger" : "status-box";
-        lab4Status.innerHTML =
-          "相比 2k 上下文，长度扩至 <strong>" + L + "k</strong> 时自注意力配对算力暴涨 <strong>" + attnMult.toLocaleString() + "&times;</strong>；采用 MLA 低秩潜向量可将 KV 显存压至标准 MHA 的约 <strong>8%</strong>。";
+        if (currentLang === "en") {
+          lab4Status.innerHTML =
+            "Scaling from 2k to <strong>" + L + "k</strong> explodes self-attention pairs by <strong>" + attnMult.toLocaleString() + "&times;</strong>; MLA low-rank latent compression cuts KV cache to ~<strong>8%</strong> of standard MHA.";
+        } else {
+          lab4Status.innerHTML =
+            "相比 2k 上下文，长度扩至 <strong>" + L + "k</strong> 时自注意力配对算力暴涨 <strong>" + attnMult.toLocaleString() + "&times;</strong>；采用 MLA 低秩潜向量可将 KV 显存压至标准 MHA 的约 <strong>8%</strong>。";
+        }
       }
       lSlider.addEventListener("input", updateLab4);
-      updateLab4();
 
-      // Lab 5: Human-AI Net Time-Saving Threshold
+      // Lab 5 refs
       const hSlider = document.getElementById("lab5-h");
       const gSlider = document.getElementById("lab5-g");
       const vSlider = document.getElementById("lab5-v");
@@ -915,9 +1102,11 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const h = parseFloat(hSlider.value);
         const g = parseFloat(gSlider.value);
         const v = parseFloat(vSlider.value);
-        hVal.textContent = h + " 分钟";
-        gVal.textContent = g + " 分钟";
-        vVal.textContent = v + " 分钟";
+        const unit = currentLang === "en" ? " min" : " 分钟";
+        const shortUnit = currentLang === "en" ? "m" : " 分";
+        hVal.textContent = h + unit;
+        gVal.textContent = g + unit;
+        vVal.textContent = v + unit;
 
         const aiTotal = g + v;
         const deltaT = h - aiTotal;
@@ -925,48 +1114,102 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         const hPct = ((h / maxScale) * 100).toFixed(1);
         const gPct = ((g / maxScale) * 100).toFixed(1);
         const vPct = ((v / maxScale) * 100).toFixed(1);
+        const lblH = currentLang === "en" ? "Manual h" : "纯人工 h";
+        const lblAI = currentLang === "en" ? "AI g+v" : "人机 g+v";
 
         lab5Bars.innerHTML =
           '<div class="bar-row" style="grid-template-columns:72px 1fr 64px;">' +
-            '<span>纯人工 h</span>' +
+            '<span>' + lblH + '</span>' +
             '<div class="bar-track"><div class="bar-fill" style="width:' + hPct + '%;background:#8C5E22;"></div></div>' +
-            '<span style="text-align:right;">' + h + ' 分</span>' +
+            '<span style="text-align:right;">' + h + shortUnit + '</span>' +
           '</div>' +
           '<div class="bar-row" style="grid-template-columns:72px 1fr 64px;">' +
-            '<span>人机 g+v</span>' +
+            '<span>' + lblAI + '</span>' +
             '<div class="bar-track" style="display:flex;">' +
               '<div style="height:100%;width:' + gPct + '%;background:#2C6485;"></div>' +
               '<div style="height:100%;width:' + vPct + '%;background:' + (deltaT > 0 ? '#4E8B63' : '#B9382C') + ';"></div>' +
             '</div>' +
-            '<span style="text-align:right;">' + aiTotal + ' 分</span>' +
+            '<span style="text-align:right;">' + aiTotal + shortUnit + '</span>' +
           '</div>';
 
-        if (deltaT > 0) {
-          const savePct = ((deltaT / h) * 100).toFixed(1);
-          lab5Status.className = "status-box ok";
-          lab5Status.innerHTML =
-            "<strong>&Delta;T = +" + deltaT + " 分钟</strong>（净提效 <strong>" + savePct + "%</strong>）：核查耗时低于红线 h &minus; g = " + (h - g) + " 分钟，协作处于正收益区间。";
+        if (currentLang === "en") {
+          if (deltaT > 0) {
+            const savePct = ((deltaT / h) * 100).toFixed(1);
+            lab5Status.className = "status-box ok";
+            lab5Status.innerHTML =
+              "<strong>&Delta;T = +" + deltaT + " min</strong> (net gain <strong>" + savePct + "%</strong>): review cost v stays below h &minus; g = " + (h - g) + " min.";
+          } else {
+            lab5Status.className = "status-box danger";
+            lab5Status.innerHTML =
+              "<strong>&Delta;T = " + deltaT + " min</strong>: verification &amp; rework v crossed h &minus; g = " + Math.max(0, h - g) + " min &mdash; anti-productivity trap!";
+          }
         } else {
-          lab5Status.className = "status-box danger";
-          lab5Status.innerHTML =
-            "<strong>&Delta;T = " + deltaT + " 分钟</strong>：核查返工 v 已超过临界红线 h &minus; g = " + Math.max(0, h - g) + " 分钟，坠入“越用 AI 越慢”的反生产力陷阱！";
+          if (deltaT > 0) {
+            const savePct = ((deltaT / h) * 100).toFixed(1);
+            lab5Status.className = "status-box ok";
+            lab5Status.innerHTML =
+              "<strong>&Delta;T = +" + deltaT + " 分钟</strong>（净提效 <strong>" + savePct + "%</strong>）：核查耗时低于红线 h &minus; g = " + (h - g) + " 分钟，协作处于正收益区间。";
+          } else {
+            lab5Status.className = "status-box danger";
+            lab5Status.innerHTML =
+              "<strong>&Delta;T = " + deltaT + " 分钟</strong>：核查返工 v 已超过临界红线 h &minus; g = " + Math.max(0, h - g) + " 分钟，坠入“越用 AI 越慢”的反生产力陷阱！";
+          }
         }
       }
       hSlider.addEventListener("input", updateLab5);
       gSlider.addEventListener("input", updateLab5);
       vSlider.addEventListener("input", updateLab5);
-      updateLab5();
 
-      // Copy BibTeX
+      const langToggleBtn = document.getElementById("lang-toggle");
       const copyBtn = document.getElementById("copy-bib-btn");
       const bibBlock = document.getElementById("bibtex-block");
+
+      function applyLang(lang) {
+        currentLang = lang === "en" ? "en" : "zh";
+        document.documentElement.lang = currentLang === "en" ? "en" : "zh-CN";
+        const dict = I18N[currentLang];
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          const key = el.getAttribute("data-i18n");
+          if (dict[key] !== undefined) {
+            el.innerHTML = dict[key];
+          }
+        });
+        langToggleBtn.textContent = dict.langBtn;
+        copyBtn.textContent = dict.copyBib;
+        document.getElementById("lab1-axis-text").textContent = dict.lab1Axis;
+        document.getElementById("lab2-svg-truth").textContent = dict.lab2Truth;
+        document.getElementById("lab2-svg-syco").textContent = dict.lab2Syco;
+        document.getElementById("lab4-axis-text").textContent = dict.lab4Axis;
+        updateLab1();
+        updateLab2();
+        updateLab3();
+        updateLab4();
+        updateLab5();
+      }
+
+      langToggleBtn.addEventListener("click", function () {
+        const nextLang = currentLang === "zh" ? "en" : "zh";
+        applyLang(nextLang);
+        try {
+          const u = new URL(window.location.href);
+          if (nextLang === "en") {
+            u.searchParams.set("lang", "en");
+          } else {
+            u.searchParams.delete("lang");
+          }
+          window.history.replaceState({}, "", u.toString());
+        } catch (e) {}
+      });
+
       if (copyBtn && bibBlock) {
         copyBtn.addEventListener("click", function () {
           const txt = bibBlock.textContent;
+          const okText = I18N[currentLang].copiedBib;
+          const resetText = I18N[currentLang].copyBib;
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(txt).then(function () {
-              copyBtn.textContent = "已复制 ✓";
-              setTimeout(function () { copyBtn.textContent = "一键复制 BibTeX"; }, 2000);
+              copyBtn.textContent = okText;
+              setTimeout(function () { copyBtn.textContent = I18N[currentLang].copyBib; }, 2000);
             });
           } else {
             const ta = document.createElement("textarea");
@@ -975,8 +1218,8 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
             ta.select();
             document.execCommand("copy");
             document.body.removeChild(ta);
-            copyBtn.textContent = "已复制 ✓";
-            setTimeout(function () { copyBtn.textContent = "一键复制 BibTeX"; }, 2000);
+            copyBtn.textContent = okText;
+            setTimeout(function () { copyBtn.textContent = resetText; }, 2000);
           }
         });
       }
@@ -993,6 +1236,8 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
       lb.addEventListener("click", function () {
         lb.classList.remove("open");
       });
+
+      applyLang(currentLang);
     })();
   </script>
 </body>
