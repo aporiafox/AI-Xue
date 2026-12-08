@@ -87,6 +87,9 @@
 ## Acknowledgments
 - Character guide illustrations pay tribute to Bilibili creator **ZipZipPipe (胖次狐)** (*《大AI和小AI们》*) and the **`ai-chan-sheets`** community.
 
+## Citation & Archival
+- Machine-readable citation metadata is in [CITATION.cff](CITATION.cff). Permanent CERN Zenodo archival DOI (all versions): [`10.5281/zenodo.24973355`](https://doi.org/10.5281/zenodo.24973355).
+
 ---
 
 ## Maintenance Status
