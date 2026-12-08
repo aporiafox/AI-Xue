@@ -125,6 +125,7 @@ python scripts/build_print_16k.py
 2. **排版模板与代码脚本（`template/`、`scripts/`）**：采用 **[MIT License](LICENSE-MIT)** 彻底开源，欢迎自由复用这套 Typst 教科书排版与绘图框架（请保留版权声明）。
 3. **人机协同说明**：全书课程体系规划、叙事结构、数理推导与终审定稿由人类作者**高健坤**统筹完成并承担最终责任；写作与编校过程中引入了 Gemini、Claude、ChatGPT、DeepSeek、Kimi、Qwen、GLM 等硅基模型协助资料核验、脚本工程与版式审读（详见 [NOTICE](NOTICE)）。
 4. **角色形象致谢**：书中拟人角色设定致敬 B 站创作者 **ZipZipPipe（胖次狐）** 的《大AI和小AI们》及 GitHub 开源社区 **`ai-chan-sheets`** 贡献者。
+5. **规范引用与永久归档**：如需在论文或课程大纲中引用本教材，请见 [CITATION.cff](CITATION.cff)，全版本永久归档 DOI（CERN Zenodo）：[`10.5281/zenodo.24973355`](https://doi.org/10.5281/zenodo.24973355)。
 
 ---
 
