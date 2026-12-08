@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 // ============================================================================
 // 第7章　让它动手做事：智能体与护栏

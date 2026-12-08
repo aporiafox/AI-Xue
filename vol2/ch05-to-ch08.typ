@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 // ============================================================================
 // 第五章　讨好的数学：偏好对齐与对齐税

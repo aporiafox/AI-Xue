@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《AI学》/ AI-Xue — Open-Source High-School AI Literacy Textbook &amp; Interactive Math Labs</title>
-  <meta name="description" content="《AI学》(AI-Xue) — Open-source 178-page high-school AI literacy textbook built with Typst, featuring 20 first-principles LLM micro-theorems and 5 interactive browser math labs." />
+  <title>Foundations of AI (《AI学》/ AI-Xue) — High-School AI Literacy Textbook &amp; Interactive Math Labs</title>
+  <meta name="description" content="Foundations of AI / 《AI学》(AI-Xue) — Free high-school AI literacy textbook (Chinese Vol. 1–2 &amp; self-contained English Vol. 2) built with Typst, featuring 20 quantitative LLM bounds and 5 interactive browser math labs." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://aporiafox.github.io/AI-Xue/" />
-  <meta property="og:title" content="《AI学》/ AI-Xue — Open-Source High-School AI Textbook &amp; Interactive Math Labs" />
-  <meta property="og:description" content="178-page open-source high-school AI textbook (Typst + 89 figures) with 20 elementary-math LLM micro-theorems and 5 interactive labs." />
+  <meta property="og:title" content="Foundations of AI (《AI学》/ AI-Xue) — High-School AI Textbook &amp; Interactive Math Labs" />
+  <meta property="og:description" content="71p English Vol. 2 (26 plots) &amp; 178p Chinese Vol. 1–2 (89 figures) built with Typst, deriving 20 LLM bounds with high-school math plus 5 interactive browser labs." />
   <meta property="og:image" content="https://aporiafox.github.io/AI-Xue/assets/preview/cover_showcase.jpg" />
   <meta property="og:image:width" content="1600" />
   <meta property="og:image:height" content="1080" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="《AI学》/ AI-Xue — High-School AI Textbook &amp; Interactive Math Labs" />
+  <meta name="twitter:title" content="Foundations of AI (《AI学》/ AI-Xue) — High-School AI Textbook &amp; Math Labs" />
   <meta name="twitter:description" content="20 LLM micro-theorems proved strictly with high-school math, plus 5 interactive browser labs." />
   <meta name="twitter:image" content="https://aporiafox.github.io/AI-Xue/assets/preview/cover_showcase.jpg" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23FFFDF9' stroke='%238C5E22' stroke-width='4'/%3E%3Cpath d='M14 18h16c4 0 6 2 6 6v24c-2-2-4-3-8-3H14V18z' fill='%238C5E22'/%3E%3Cpath d='M50 18H34c-4 0-6 2-6 6v24c2-2 4-3 8-3h14V18z' fill='%232C6485'/%3E%3C/svg%3E" />
@@ -440,7 +440,7 @@
         <div>
           <div class="badge-row">
             <span class="pill gold" data-i18n="pillVol1">必修第一册 · 97 页</span>
-            <span class="pill blue" data-i18n="pillVol2">必修第二册 · 81 页</span>
+            <span class="pill blue" data-i18n="pillVol2">必修第二册 · 81 页 / 英文 71 页</span>
             <span class="pill" data-i18n="pillLic">CC BY-NC-SA 4.0 + MIT 模板</span>
           </div>
           <h1 data-i18n="heroTitle">《AI学》：高中生也能算懂的<br />人工智能通识教科书</h1>
@@ -449,7 +449,7 @@
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener" data-i18n="btnPdf">
-              下载双册 300 DPI PDF (v1.0.0)
+              下载中英三册 300 DPI PDF (v1.1.0)
             </a>
             <a class="btn btn-secondary" href="https://pan.quark.cn/s/c52d03f90651" target="_blank" rel="noopener" data-i18n="btnQuark">
               夸克网盘直达
@@ -670,6 +670,19 @@
               <li data-i18n="v2c4">第 7–8 章：平均池化丢失、扩散守恒、绿名单水印与人机净省时边界</li>
             </ul>
           </article>
+
+          <article class="spread-card" style="grid-column: 1 / -1;">
+            <div class="spread-head">
+              <strong data-i18n="vol2EnHead">Foundations of AI · Volume 2（独立英文数理版 · 71 页）</strong>
+              <span class="pill blue" data-i18n="vol2EnPill">Self-Contained · 26 English Plots</span>
+            </div>
+            <img
+              src="./assets/preview/vol2_en_spreads.jpg"
+              alt="Foundations of AI Volume 2 English Edition Sample Pages"
+              data-zoom="1"
+              onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
+            />
+          </article>
         </div>
       </div>
     </section>
@@ -724,9 +737,9 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
   <footer>
     <div class="container footer-grid">
       <div>
-        <strong data-i18n="footLicHead">关于《AI学》与开源协议</strong>
+        <strong data-i18n="footLicHead">分协议许可说明（文本 vs 代码）</strong>
         <p style="margin:6px 0 0;" data-i18n="footLicBody">
-          教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费共享（欢迎个人阅读、学校课堂免费打印与非商改编，请保留作者署名）；Typst 排版宏库与 Matplotlib 绘图脚本采用 <strong>MIT License</strong> 彻底开源。
+          教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费非商业共享（欢迎阅读、学校打印与非商改编，请保留作者署名）；Typst 排版宏库与 Python 绘图脚本采用 <strong>MIT License</strong> 开源。
         </p>
       </div>
       <div>
@@ -754,11 +767,11 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           navGitHub: "GitHub 源码",
           langBtn: "EN",
           pillVol1: "必修第一册 · 97 页",
-          pillVol2: "必修第二册 · 81 页",
+          pillVol2: "必修第二册 · 81 页 / 英文 71 页",
           pillLic: "CC BY-NC-SA 4.0 + MIT 模板",
           heroTitle: "《AI学》：高中生也能算懂的<br />人工智能通识教科书",
-          heroDesc: "采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册<strong>只用高中向量、指对数、集合与二项分布</strong>，手推 20 条大模型底层微定理。",
-          btnPdf: "下载双册 300 DPI PDF (v1.0.0)",
+          heroDesc: "采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册（含独立英文版 <em>Foundations of AI</em>）<strong>只用高中向量、指对数、集合与二项分布</strong>，推导 11 条微定理与 9 条工程判据。",
+          btnPdf: "下载中英三册 300 DPI PDF (v1.1.0)",
           btnQuark: "夸克网盘直达",
           btnBaidu: "百度网盘直达（提取码 2026）",
           btnRepo: "查看 Typst 源码与模板",
@@ -787,7 +800,7 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           lab5LabelG: "AI 提示与生成耗时 g（分钟）",
           lab5LabelV: "人工核查与返工耗时 v（分钟）",
           prevTitle: "双册体系与内页精选（点击图片可放大）",
-          prevSub: "全套共计 178 页、89 幅编号图表，每章均配有「探究·实践」双轨实验与「练习与应用」参考答案。",
+          prevSub: "中文双册共计 178 页（89 图），独立英文下册 71 页（26 张全英原理图），每章均配探究实验与参考答案。",
           vol1Head: "必修 第一册（上册 · 97 页）",
           vol1Pill: "谱系 · 风格指纹 · 协作",
           v1c1: "第 1–2 章：Transformer 演进树、壳核剥离探针、五家“晚安”风格指纹",
@@ -796,6 +809,8 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           v1c4: "第 7–8 章：智能体最小权限护栏、幻觉查证与“第 0 号样本”著作权",
           vol2Head: "必修 第二册（下册 · 81 页）",
           vol2Pill: "向量 · 概率 · 不等式",
+          vol2EnHead: "Foundations of AI · Volume 2（独立英文数理版 · 71 页）",
+          vol2EnPill: "Self-Contained · 26 English Plots",
           v2c1: "第 1–2 章：BPE 膨胀率、球面弦长恒等式、凸组合有界性与 MLA 压缩",
           v2c2: "第 3–4 章：温度分差缩放、Top-p 核截断、幂律缩放与 Roofline 屋顶",
           v2c3: "第 5–6 章：迎合奖励反超、对齐税、Pass@k 与三模型表决劣化定理",
@@ -809,25 +824,25 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           printHead: "正 16 开实体胶装自印专版生成",
           printPill: "185 &times; 260 mm · 3mm 出血",
           printDesc: "仓库内置 <code>scripts/build_print_16k.py</code>，可直接从双册生成送印厂的奇偶页订口补偿内页，以及含竖排书脊和封底 GitHub 二维码的三合一展开封面：",
-          footLicHead: "关于《AI学》与开源协议",
-          footLicBody: "教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费共享（欢迎个人阅读、学校课堂免费打印与非商改编，请保留作者署名）；Typst 排版宏库与 Matplotlib 绘图脚本采用 <strong>MIT License</strong> 彻底开源。",
+          footLicHead: "分协议许可说明（文本 vs 代码）",
+          footLicBody: "教材图文内容与成书 PDF 采用 <strong>CC BY-NC-SA 4.0</strong> 免费非商业共享（欢迎阅读、学校打印与非商改编，请保留作者署名）；Typst 排版宏库与 Python 绘图脚本采用 <strong>MIT License</strong> 开源。",
           footAckHead: "协同透明与致谢",
           footAckBody: "角色拟人设定致敬 B 站创作者 <strong>ZipZipPipe（胖次狐）</strong>《大AI和小AI们》及 <code>ai-chan-sheets</code> 社区；问题勘误请至 <a href=\"https://github.com/aporiafox/AI-Xue/issues\" target=\"_blank\" rel=\"noopener\">GitHub Issues</a>，读后交流欢迎前往 <a href=\"https://github.com/aporiafox/AI-Xue/discussions\" target=\"_blank\" rel=\"noopener\">Discussions</a>。"
         },
         en: {
-          brand: "AI-Xue Open Textbook",
+          brand: "Foundations of AI (AI-Xue)",
           navLabs: "Interactive Math Labs",
           navPreview: "Inside Pages",
           navCite: "Cite & Print",
           navDownload: "Download PDFs",
           navGitHub: "GitHub Repo",
           langBtn: "中文",
-          pillVol1: "Vol. 1 · 97 Pages (Ecosystem)",
-          pillVol2: "Vol. 2 · 81 Pages (High-School Math)",
-          pillLic: "CC BY-NC-SA 4.0 + MIT Template",
-          heroTitle: "AI-Xue: A 178-Page AI Textbook<br />Built Strictly with High-School Math",
-          heroDesc: "Structured like a classic Chinese high-school textbook with 89 figures: Vol. 1 maps modern LLM ecosystems &amp; stylistic fingerprints via 9 illustrated guides; Vol. 2 proves <strong>20 LLM micro-theorems using only vectors, logs, sets &amp; binomial probability</strong>.",
-          btnPdf: "Download 300 DPI PDFs (v1.0.0)",
+          pillVol1: "Chinese Vol. 1 · 97p",
+          pillVol2: "English Vol. 2 · 71p (Self-Contained)",
+          pillLic: "CC BY-NC-SA 4.0 Text + MIT Scripts",
+          heroTitle: "Foundations of AI: Modern LLM Math<br />Strictly with High-School Algebra",
+          heroDesc: "Standalone English Volume 2 (71 pages, 26 technical plots) from the <strong>AI-Xue (《AI学》)</strong> suite. Derives <strong>20 quantitative bounds (11 micro-theorems &amp; 9 engineering criteria) using only vectors, logs, sets &amp; binomial probability</strong>—no prior Vol. 1 or multivariable calculus needed.",
+          btnPdf: "Download 300 DPI PDFs (v1.1.0)",
           btnQuark: "Quark Drive Mirror",
           btnBaidu: "Baidu Netdisk (Code: 2026)",
           btnRepo: "View Typst Source & MIT Theme",
@@ -855,16 +870,18 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           lab5LabelH: "Human-only time h (min)",
           lab5LabelG: "AI prompt + generation g (min)",
           lab5LabelV: "Human review &amp; rework v (min)",
-          prevTitle: "Two-Volume Structure &amp; Page Spreads (Click to Zoom)",
-          prevSub: "178 pages and 89 numbered diagrams in total (Simplified Chinese), complete with hands-on labs and full exercise solutions.",
+          prevTitle: "Textbooks &amp; Page Spreads (Click to Zoom)",
+          prevSub: "71-page English Vol. 2 (26 redrawn English figures) + 178-page Chinese Vol. 1–2 (89 figures), with hands-on labs and full solutions.",
           vol1Head: "Volume 1 (上册 · 97 Pages)",
           vol1Pill: "Taxonomy · Rhetoric · Collaboration",
           v1c1: "Ch. 1–2: Transformer phylogeny, wrapper vs. base probing, 5-model stylistic fingerprints",
           v1c2: "Ch. 3–4: MoE sparse routing, reasoning drift, lost-in-the-middle context decay",
           v1c3: "Ch. 5–6: Open-weight VRAM math, tokenization tax, real-time speech &amp; audio-video DiT",
           v1c4: "Ch. 7–8: Agent least-privilege guardrails, fact-checking &amp; \"Sample #0\" AI copyright",
-          vol2Head: "Volume 2 (下册 · 81 Pages)",
+          vol2Head: "Volume 2 (Chinese Edition · 81 Pages)",
           vol2Pill: "Vectors · Probability · Inequalities",
+          vol2EnHead: "Foundations of AI · Volume 2 (English Edition · 71 Pages)",
+          vol2EnPill: "Self-Contained · 26 English Plots",
           v2c1: "Ch. 1–2: BPE inflation, cosine-chord identity, convex-hull attention &amp; MLA",
           v2c2: "Ch. 3–4: Softmax temperature scaling, Top-p truncation, scaling laws &amp; Roofline",
           v2c3: "Ch. 5–6: Sycophancy reversal, alignment tax, Pass@k &amp; 3-model voting trap",
@@ -874,12 +891,12 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           bibHead: "Academic / Course Citation (BibTeX)",
           copyBib: "Copy BibTeX",
           copiedBib: "Copied \u2713",
-          bibNote: "Recommended citation: Gao, Jiankun. AI-Xue (《AI学》): High-School AI Literacy Experimental Textbook (Vol. 1 &amp; Vol. 2). GitHub (aporiafox/AI-Xue), 2026.",
+          bibNote: "Recommended citation: Gao, Jiankun. Foundations of AI (English Vol. 2) &amp; AI-Xue (《AI学》, Chinese Vol. 1–2). GitHub (aporiafox/AI-Xue), 2026.",
           printHead: "16K Paperback Print Bundle Script (MIT)",
           printPill: "185 &times; 260 mm · 3mm Bleed",
-          printDesc: "Run <code>scripts/build_print_16k.py</code> to generate odd/even gutter-compensated interior PDFs and a full wrap-around spread cover with vertical spine and QR code:",
-          footLicHead: "Dual Open-Source Licensing",
-          footLicBody: "Textbook prose, figures &amp; PDFs are shared under <strong>CC BY-NC-SA 4.0</strong> (free to read, print for classrooms, and adapt non-commercially with attribution); Typst templates &amp; plotting scripts are <strong>MIT-licensed</strong>.",
+          printDesc: "Run <code>scripts/build_print_16k.py</code> (MIT script) to export odd/even gutter-compensated interiors and wrap-around spread covers with spine &amp; QR code (compiled PDFs remain under CC BY-NC-SA 4.0):",
+          footLicHead: "Split Licensing (Text vs. Code)",
+          footLicBody: "Textbook prose, figures &amp; PDFs are free for non-commercial reading, printing &amp; remixing under <strong>CC BY-NC-SA 4.0</strong> (not OSI open-source); Typst templates &amp; plotting scripts are open-source under the <strong>MIT License</strong>.",
           footAckHead: "Transparency &amp; Acknowledgments",
           footAckBody: "Character mascots pay tribute to Bilibili creator <strong>ZipZipPipe (胖次狐)</strong> and the <code>ai-chan-sheets</code> community. Open discussions welcome in <a href=\"https://github.com/aporiafox/AI-Xue/discussions\" target=\"_blank\" rel=\"noopener\">GitHub Discussions</a>; errata &amp; build issues in <a href=\"https://github.com/aporiafox/AI-Xue/issues\" target=\"_blank\" rel=\"noopener\">Issues</a>."
         }

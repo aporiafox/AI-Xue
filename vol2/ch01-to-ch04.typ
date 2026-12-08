@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 // ============================================================================
 // 第1章　文字怎样变成数：分词与词向量

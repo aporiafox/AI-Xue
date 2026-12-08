@@ -4,6 +4,7 @@ Generate GitHub README preview images (assets/preview/*.jpg)
 and 3:4 social-media high-res 9-picture pack (promo/xhs_9pics/*.png)
 directly from the finalized 《AI学》 Vol 1 & Vol 2 PDFs.
 """
+import argparse
 import os
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VOL1_PDF = os.path.join(ROOT, "output", "AI学_必修第一册_上册.pdf")
 VOL2_PDF = os.path.join(ROOT, "output", "AI学_必修第二册_下册.pdf")
+VOL2_EN_PDF = os.path.join(ROOT, "output", "AI-Xue-Vol2-EN.pdf")
 
 PREVIEW_DIR = os.path.join(ROOT, "assets", "preview")
 XHS_DIR = os.path.join(ROOT, "promo", "xhs_9pics")
@@ -293,62 +295,89 @@ def build_xhs_single_page_card(
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Build README preview assets and optional 9-pic promo posters.")
+    parser.add_argument("--preview-only", action="store_true", help="Only build assets/preview/*.jpg without touching promo/xhs_9pics.")
+    parser.add_argument("--en-only", action="store_true", help="Only build assets/preview/vol2_en_spreads.jpg.")
+    args = parser.parse_args()
+
     os.makedirs(PREVIEW_DIR, exist_ok=True)
-    os.makedirs(XHS_DIR, exist_ok=True)
+    if not args.preview_only and not args.en_only:
+        os.makedirs(XHS_DIR, exist_ok=True)
     pdftoppm_exe = find_pdftoppm()
 
     generated: list[str] = []
     with tempfile.TemporaryDirectory(prefix="aixue_promo_") as tmpdir:
-        generated.append(build_cover_showcase(pdftoppm_exe, tmpdir))
-        generated.append(
-            build_spread_grid(
-                pdftoppm_exe,
-                tmpdir,
-                VOL1_PDF,
-                "v1_grid",
-                [
-                    (8, "绪言 · 2017–2026 模型演进树"),
-                    (17, "第1章 · 《最后的晚餐》式 1+12 模型长卷"),
-                    (25, "第2章 · 同一句“晚安”，五家说话指纹对比"),
-                    (91, "附录一 · 九位 AI 少女形态图鉴"),
-                ],
-                "《AI学 · 必修第一册（上册）》内页精选：技术谱系、说话指纹与角色图鉴",
-                GOLD_ACCENT,
-                "vol1_spreads.jpg",
+        if not args.en_only:
+            generated.append(build_cover_showcase(pdftoppm_exe, tmpdir))
+            generated.append(
+                build_spread_grid(
+                    pdftoppm_exe,
+                    tmpdir,
+                    VOL1_PDF,
+                    "v1_grid",
+                    [
+                        (8, "绪言 · 2017–2026 模型演进树"),
+                        (17, "第1章 · 《最后的晚餐》式 1+12 模型长卷"),
+                        (25, "第2章 · 同一句“晚安”，五家说话指纹对比"),
+                        (91, "附录一 · 九位 AI 少女形态图鉴"),
+                    ],
+                    "《AI学 · 必修第一册（上册）》内页精选：技术谱系、说话指纹与角色图鉴",
+                    GOLD_ACCENT,
+                    "vol1_spreads.jpg",
+                )
             )
-        )
-        generated.append(
-            build_spread_grid(
-                pdftoppm_exe,
-                tmpdir,
-                VOL2_PDF,
-                "v2_grid",
-                [
-                    (7, "绪言 · 上册现象与下册数学机制对照"),
-                    (44, "第5章 · 迎合奖励反超与对齐税"),
-                    (54, "第6章 · 定理 6.2 多数表决劣化定理"),
-                    (75, "附录一 · 微定理与工程判据总表（全册共 20 条）"),
-                ],
-                "《AI学 · 必修第二册（下册）》内页精选：用高中数学算清 AI 边界",
-                BLUE_ACCENT,
-                "vol2_spreads.jpg",
+            generated.append(
+                build_spread_grid(
+                    pdftoppm_exe,
+                    tmpdir,
+                    VOL2_PDF,
+                    "v2_grid",
+                    [
+                        (7, "绪言 · 上册现象与下册数学机制对照"),
+                        (44, "第5章 · 迎合奖励反超与对齐税"),
+                        (54, "第6章 · 定理 6.2 多数表决劣化定理"),
+                        (75, "附录一 · 微定理与工程判据总表（全册共 20 条）"),
+                    ],
+                    "《AI学 · 必修第二册（下册）》内页精选：用高中数学算清 AI 边界",
+                    BLUE_ACCENT,
+                    "vol2_spreads.jpg",
+                )
             )
-        )
 
-        # 9-pic social media pack
-        generated.append(build_xhs_cover_poster(pdftoppm_exe, tmpdir))
-        xhs_specs = [
-            (VOL1_PDF, 91, "p2", GOLD_ACCENT, "上册 · 附录一", "九位 AI 向导：把技术特征画进角色细节", "02_上册九位向导图鉴.png", None),
-            (VOL1_PDF, 17, "p3", GOLD_ACCENT, "上册 · 第 1 章", "一幅《最后的晚餐》式 1+12 模型生态长卷", "03_上册最后的晚餐长卷.png", None),
-            (VOL1_PDF, 25, "p4", GOLD_ACCENT, "上册 · 第 2 章", "同样说一句“晚安”，五家模型说话有多不一样？", "04_同一句话五种回答.png", None),
-            (VOL2_PDF, 7, "p5", BLUE_ACCENT, "下册 · 绪言", "为什么数错 strawberry？用高中数学算给你看", "05_上下册现象与数学对照.png", None),
-            (VOL2_PDF, 44, "p6", BLUE_ACCENT, "下册 · 第 5 章", "模型为什么会顺着你胡说？推导“迎合反超定理”", "06_迎合奖励反超与对齐税.png", None),
-            (VOL2_PDF, 54, "p7", BLUE_ACCENT, "下册 · 第 6 章", "三家模型投票，为什么有时候越投越错？", "07_三模型投票越投越错.png", None),
-            (VOL2_PDF, 75, "p8", BLUE_ACCENT, "下册 · 附录一", "微定理速查总表（上篇10条 · 全册共20条）", "08_20条微定理速查总表.png", None),
-            (VOL1_PDF, 97, "p9", GOLD_ACCENT, "全书 · 后记", "模型写出草稿，但提出问题与签字担责是人的事", "09_后记金句与开源获取.png", "GitHub 开源免费下载：aporiafox/AI-Xue（CC BY-NC-SA 4.0）"),
-        ]
-        for spec in xhs_specs:
-            generated.append(build_xhs_single_page_card(pdftoppm_exe, tmpdir, *spec))
+        if os.path.exists(VOL2_EN_PDF):
+            generated.append(
+                build_spread_grid(
+                    pdftoppm_exe,
+                    tmpdir,
+                    VOL2_EN_PDF,
+                    "v2_en_grid",
+                    [
+                        (1, "Cover · Foundations of AI (Vol. 2 · 71 Pages)"),
+                        (19, "Ch. 2 · Quadratic Prefill vs. Linear KV Cache"),
+                        (48, "Ch. 6 · 3-Model Majority Voting Trap (p = 0.5)"),
+                        (66, "Appendix A · Micro-Theorems Atlas (Part I)"),
+                    ],
+                    "Foundations of AI · Volume 2 (English Edition — Self-Contained)",
+                    BLUE_ACCENT,
+                    "vol2_en_spreads.jpg",
+                )
+            )
+
+        if not args.preview_only and not args.en_only:
+            # 9-pic social media pack
+            generated.append(build_xhs_cover_poster(pdftoppm_exe, tmpdir))
+            xhs_specs = [
+                (VOL1_PDF, 91, "p2", GOLD_ACCENT, "上册 · 附录一", "九位 AI 向导：把技术特征画进角色细节", "02_上册九位向导图鉴.png", None),
+                (VOL1_PDF, 17, "p3", GOLD_ACCENT, "上册 · 第 1 章", "一幅《最后的晚餐》式 1+12 模型生态长卷", "03_上册最后的晚餐长卷.png", None),
+                (VOL1_PDF, 25, "p4", GOLD_ACCENT, "上册 · 第 2 章", "同样说一句“晚安”，五家模型说话有多不一样？", "04_同一句话五种回答.png", None),
+                (VOL2_PDF, 7, "p5", BLUE_ACCENT, "下册 · 绪言", "为什么数错 strawberry？用高中数学算给你看", "05_上下册现象与数学对照.png", None),
+                (VOL2_PDF, 44, "p6", BLUE_ACCENT, "下册 · 第 5 章", "模型为什么会顺着你胡说？推导“迎合反超定理”", "06_迎合奖励反超与对齐税.png", None),
+                (VOL2_PDF, 54, "p7", BLUE_ACCENT, "下册 · 第 6 章", "三家模型投票，为什么有时候越投越错？", "07_三模型投票越投越错.png", None),
+                (VOL2_PDF, 75, "p8", BLUE_ACCENT, "下册 · 附录一", "微定理速查总表（上篇10条 · 全册共20条）", "08_20条微定理速查总表.png", None),
+                (VOL1_PDF, 97, "p9", GOLD_ACCENT, "全书 · 后记", "模型写出草稿，但提出问题与签字担责是人的事", "09_后记金句与开源获取.png", "GitHub 开源免费下载：aporiafox/AI-Xue（CC BY-NC-SA 4.0）"),
+            ]
+            for spec in xhs_specs:
+                generated.append(build_xhs_single_page_card(pdftoppm_exe, tmpdir, *spec))
 
     print("=== Generated Promo Assets ===")
     for p in generated:

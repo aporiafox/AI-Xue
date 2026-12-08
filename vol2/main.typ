@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 #show: renjiao-book.with(accent: c-sci-blue, vol-name: "必修 第二册")
 

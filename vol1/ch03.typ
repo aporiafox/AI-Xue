@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 // ============================================================================
 // 第3章　多想一会儿：DeepSeek 与推理模型

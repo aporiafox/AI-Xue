@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 // ============================================================================
 // 第6章　会听、会看、会拍：豆包、Seedance 与多模态生成

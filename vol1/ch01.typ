@@ -1,4 +1,4 @@
-#import "../template/renjiao-theme.typ": *
+#import "../template/textbook-theme.typ": *
 
 // ============================================================================
 // 第1章　一场接龙游戏的演化：Transformer 与“御三家”（领读：白龙娘）
