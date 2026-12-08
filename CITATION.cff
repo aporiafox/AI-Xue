@@ -5,13 +5,11 @@ type: software
 authors:
   - family-names: "Gao"
     given-names: "Jiankun"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-08"
-license:
-  - "CC-BY-NC-SA-4.0"
-  - "MIT"
+license: "CC-BY-NC-SA-4.0"
 repository-code: "https://github.com/aporiafox/AI-Xue"
-url: "https://github.com/aporiafox/AI-Xue/releases/tag/v1.1.0"
+url: "https://github.com/aporiafox/AI-Xue/releases/tag/v1.1.1"
 keywords:
   - "artificial intelligence"
   - "foundations of AI"
@@ -33,7 +31,6 @@ preferred-citation:
   authors:
     - family-names: "Gao"
       given-names: "Jiankun"
-      alias: "高健坤"
   year: 2026
   publisher:
     name: "GitHub Open-Source Release (aporiafox/AI-Xue)"
