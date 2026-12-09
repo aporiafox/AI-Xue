@@ -448,13 +448,16 @@
             采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册<strong>只用高中向量、指对数、集合与二项分布</strong>，手推 20 条大模型底层微定理。
           </p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener" data-i18n="btnPdf">
-              下载中英三册 300 DPI PDF (v1.1.0)
+            <a id="hero-pdf-btn" class="btn btn-primary" href="https://github.com/aporiafox/AI-Xue/releases/latest" target="_blank" rel="noopener" data-i18n="btnPdf">
+              下载中英三册 300 DPI PDF (v1.1.1)
             </a>
-            <a class="btn btn-secondary" href="https://pan.quark.cn/s/c52d03f90651" target="_blank" rel="noopener" data-i18n="btnQuark">
+            <a id="hero-labs-btn" class="btn btn-secondary" href="#labs" data-i18n="btnLabs" style="display:none;">
+              Try 5 Interactive Labs &darr;
+            </a>
+            <a id="hero-quark-btn" class="btn btn-secondary" href="https://pan.quark.cn/s/c52d03f90651" target="_blank" rel="noopener" data-i18n="btnQuark">
               夸克网盘直达
             </a>
-            <a class="btn btn-secondary" href="https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026" target="_blank" rel="noopener" data-i18n="btnBaidu">
+            <a id="hero-baidu-btn" class="btn btn-secondary" href="https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026" target="_blank" rel="noopener" data-i18n="btnBaidu">
               百度网盘直达（提取码 2026）
             </a>
             <a class="btn btn-secondary" href="https://github.com/aporiafox/AI-Xue" target="_blank" rel="noopener" data-i18n="btnRepo">
@@ -464,6 +467,7 @@
         </div>
         <div class="hero-card">
           <img
+            id="hero-img"
             src="./assets/preview/cover_showcase.jpg"
             alt="《AI学》必修第一册与第二册封面"
             onerror="if(!this.dataset.fb){this.dataset.fb=1;this.src='../'+this.getAttribute('src').slice(2);}"
@@ -772,7 +776,8 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           pillLic: "CC BY-NC-SA 4.0 + MIT 模板",
           heroTitle: "《AI学》：高中生也能算懂的<br />人工智能通识教科书",
           heroDesc: "采用经典高中教材体例与 89 幅图表，上册借九位 AI 拟人向导讲清模型生态、“壳核剥离”与说话指纹；下册（含独立英文版 <em>Foundations of AI</em>）<strong>只用高中向量、指对数、集合与二项分布</strong>，推导 11 条微定理与 9 条工程判据。",
-          btnPdf: "下载中英三册 300 DPI PDF (v1.1.0)",
+          btnPdf: "下载中英三册 300 DPI PDF (v1.1.1)",
+          btnLabs: "体验 5 个互动实验 &darr;",
           btnQuark: "夸克网盘直达",
           btnBaidu: "百度网盘直达（提取码 2026）",
           btnRepo: "查看 Typst 源码与模板",
@@ -842,11 +847,12 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
           pillVol2: "English Vol. 2 · 71p (Self-Contained)",
           pillLic: "CC BY-NC-SA 4.0 Text + MIT Scripts",
           heroTitle: "Foundations of AI: Modern LLM Math<br />Strictly with High-School Algebra",
-          heroDesc: "Standalone English Volume 2 (71 pages, 26 technical plots) from the <strong>AI-Xue (《AI学》)</strong> suite. Derives <strong>20 quantitative bounds (11 micro-theorems &amp; 9 engineering criteria) using only vectors, logs, sets &amp; binomial probability</strong>—no prior Vol. 1 or multivariable calculus needed.",
-          btnPdf: "Download 300 DPI PDFs (v1.1.0)",
+          heroDesc: "Standalone English mathematical book (71 pages, 26 technical plots) from the <strong>AI-Xue (《AI学》)</strong> project. Derives <strong>20 quantitative bounds (11 micro-theorems &amp; 9 engineering criteria) using only vectors, logs, sets &amp; binomial probability</strong>—completely self-contained (Vol. 1 is Chinese-only and not needed; no multivariable calculus required).",
+          btnPdf: "Download English PDF (71p, 5.19 MB)",
+          btnLabs: "Try 5 Interactive Labs &darr;",
           btnQuark: "Quark Drive Mirror",
           btnBaidu: "Baidu Netdisk (Code: 2026)",
-          btnRepo: "View Typst Source & MIT Theme",
+          btnRepo: "GitHub Repo (Typst Source &amp; All PDFs)",
           labsTitle: "Interactive Micro-Theorem Labs (Vol. 2 Live Demos)",
           labsSub: "Zero multivariable calculus required. Drag the sliders to verify five counter-intuitive LLM limits from Volume 2.",
           lab1Tag: "Vol. 2 Ch. 6 · Theorem 6.2",
@@ -1207,6 +1213,28 @@ python scripts/build_print_16k.py --spine-v1 5.5 --spine-v2 4.8</pre>
         });
         langToggleBtn.textContent = dict.langBtn;
         copyBtn.textContent = dict.copyBib;
+        const heroPdfBtn = document.getElementById("hero-pdf-btn");
+        const heroLabsBtn = document.getElementById("hero-labs-btn");
+        const heroQuarkBtn = document.getElementById("hero-quark-btn");
+        const heroBaiduBtn = document.getElementById("hero-baidu-btn");
+        const heroImg = document.getElementById("hero-img");
+        if (heroPdfBtn) {
+          heroPdfBtn.href = currentLang === "en"
+            ? "https://github.com/aporiafox/AI-Xue/releases/latest/download/Foundations-of-AI-Vol2-EN.pdf"
+            : "https://github.com/aporiafox/AI-Xue/releases/latest";
+        }
+        if (heroLabsBtn) heroLabsBtn.style.display = currentLang === "en" ? "" : "none";
+        if (heroQuarkBtn) heroQuarkBtn.style.display = currentLang === "en" ? "none" : "";
+        if (heroBaiduBtn) heroBaiduBtn.style.display = currentLang === "en" ? "none" : "";
+        if (heroImg) {
+          delete heroImg.dataset.fb;
+          heroImg.src = currentLang === "en"
+            ? "./assets/preview/vol2_en_spreads.jpg"
+            : "./assets/preview/cover_showcase.jpg";
+          heroImg.alt = currentLang === "en"
+            ? "Foundations of AI Volume 2 English Edition Sample Pages"
+            : "《AI学》必修第一册与第二册封面";
+        }
         document.getElementById("lab1-axis-text").textContent = dict.lab1Axis;
         document.getElementById("lab2-svg-truth").textContent = dict.lab2Truth;
         document.getElementById("lab2-svg-syco").textContent = dict.lab2Syco;
