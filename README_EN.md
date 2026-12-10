@@ -1,13 +1,13 @@
 # Foundations of AI (《AI学》 / AI-Xue) — High-School AI Literacy Textbook
 
 <p align="center">
-  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://aporiafox.github.io/AI-Xue/?lang=en">Interactive Preview & Math Labs</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest/download/Foundations-of-AI-Vol2-EN.pdf">Download English PDF (v1.1.1)</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">All Releases</a> · <a href="https://github.com/aporiafox/AI-Xue/discussions">Discussions</a>
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://aporiafox.github.io/AI-Xue/?lang=en">Interactive Preview & Math Labs</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest/download/Foundations-of-AI-Vol2-EN.pdf">Download English PDF (v1.1.2)</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">All Releases</a> · <a href="https://github.com/aporiafox/AI-Xue/discussions">Discussions</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/github/stars/aporiafox/AI-Xue?style=flat-square&color=8C5E22&label=Stars" alt="GitHub Stars" />
   <img src="https://img.shields.io/github/downloads/aporiafox/AI-Xue/total?style=flat-square&color=2C6485&label=PDF%20Downloads" alt="PDF Downloads" />
-  <img src="https://img.shields.io/badge/Version-v1.1.1-8C5E22?style=flat-square" alt="Version v1.1.1" />
+  <img src="https://img.shields.io/badge/Version-v1.1.2-8C5E22?style=flat-square" alt="Version v1.1.2" />
   <img src="https://img.shields.io/badge/English%20Edition-Vol%202%20(71p%20Self--Contained)-2C6485?style=flat-square" alt="English Vol 2 71p" />
   <img src="https://img.shields.io/badge/Text-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square" alt="CC BY-NC-SA 4.0" />
   <img src="https://img.shields.io/badge/Theme%20%26%20Scripts-MIT-5B6B7A?style=flat-square" alt="MIT License" />
@@ -19,7 +19,7 @@
 </p>
 
 > **Lead Author & Editor**: Jiankun Gao ([@aporiafox](https://github.com/aporiafox))  
-> **Release**: v1.1.1 (December 2026) · **Languages**: **English** (Vol. 2 *Foundations of AI*, 71p self-contained) & **Simplified Chinese** (Full Vol. 1 + Vol. 2, 178p)  
+> **Release**: v1.1.2 (December 2026) · **Languages**: **English** (Vol. 2 *Foundations of AI*, 71p self-contained) & **Simplified Chinese** (Full Vol. 1 + Vol. 2, 178p)  
 > **Split Licensing**: Textbook prose & artwork are free to read, print, and adapt non-commercially under **[CC BY-NC-SA 4.0](LICENSE)**; Typst themes & Python scripts are open-source under the **[MIT License](LICENSE-MIT)**
 
 ---
@@ -62,7 +62,7 @@
 
 ## Download PDFs & Build from Source
 
-- **Direct Download**: Grab all 3 print-ready 300 DPI PDFs from **[GitHub Releases v1.1.1](https://github.com/aporiafox/AI-Xue/releases/latest)**:
+- **Direct Download**: Grab all 3 print-ready 300 DPI PDFs from **[GitHub Releases v1.1.2](https://github.com/aporiafox/AI-Xue/releases/latest)**:
   - [`Foundations-of-AI-Vol2-EN.pdf`](https://github.com/aporiafox/AI-Xue/releases/latest/download/Foundations-of-AI-Vol2-EN.pdf) — **English Vol. 2** (`5.19 MB`, 71 pages, self-contained; local build: `output/AI-Xue-Vol2-EN.pdf`)
   - `AI-Xue-Vol1.pdf` — Chinese Vol. 1 (`10.73 MB`, 97 pages; local build: `output/AI学_必修第一册_上册.pdf`)
   - `AI-Xue-Vol2.pdf` — Chinese Vol. 2 (`5.85 MB`, 81 pages; local build: `output/AI学_必修第二册_下册.pdf`)
@@ -94,7 +94,7 @@
 
 ## Maintenance Status
 
-`v1.1.1` ships the self-contained English Volume 2 (*Foundations of AI*). As a full-time student, the author does not plan active ongoing maintenance or rapid issue turnaround. Open discussion, reading notes, and forks are welcome in **[GitHub Discussions](https://github.com/aporiafox/AI-Xue/discussions)**; for typos, formula errata, or build issues, please file them in **[GitHub Issues](https://github.com/aporiafox/AI-Xue/issues)** (batched fixes may be published occasionally), or fork and adapt the MIT-licensed Typst template freely.
+`v1.1.2` ships the self-contained English Volume 2 (*Foundations of AI*). As a full-time student, the author does not plan active ongoing maintenance or rapid issue turnaround. Open discussion, reading notes, and forks are welcome in **[GitHub Discussions](https://github.com/aporiafox/AI-Xue/discussions)**; for typos, formula errata, or build issues, please file them in **[GitHub Issues](https://github.com/aporiafox/AI-Xue/issues)** (batched fixes may be published occasionally), or fork and adapt the MIT-licensed Typst template freely.
 
 <details>
 <summary>📈 Star History</summary>
