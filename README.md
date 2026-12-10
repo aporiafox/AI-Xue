@@ -1,13 +1,13 @@
 # 《AI学》—— 面向高中生与零基础读者的人工智能通识读本（中英双语）
 
 <p align="center">
-  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="https://aporiafox.github.io/AI-Xue/">在线试读与互动数学实验站</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">下载高清 PDF (v1.1.0)</a> · <a href="https://github.com/aporiafox/AI-Xue/discussions">读者讨论区</a>
+  <strong>简体中文</strong> · <a href="README_EN.md">English</a> · <a href="https://aporiafox.github.io/AI-Xue/">在线试读与互动数学实验站</a> · <a href="https://github.com/aporiafox/AI-Xue/releases/latest">下载高清 PDF (v1.1.2)</a> · <a href="https://github.com/aporiafox/AI-Xue/discussions">读者讨论区</a>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/github/stars/aporiafox/AI-Xue?style=flat-square&color=8C5E22&label=Stars" alt="GitHub Stars" />
   <img src="https://img.shields.io/github/downloads/aporiafox/AI-Xue/total?style=flat-square&color=2C6485&label=PDF%20Downloads" alt="PDF Downloads" />
-  <img src="https://img.shields.io/badge/Version-v1.1.0-8C5E22?style=flat-square" alt="Version v1.1.0" />
+  <img src="https://img.shields.io/badge/Version-v1.1.2-8C5E22?style=flat-square" alt="Version v1.1.2" />
   <img src="https://img.shields.io/badge/English%20Edition-Foundations%20of%20AI%20(Vol%202%2C%2071p)-2C6485?style=flat-square" alt="Foundations of AI Vol 2 EN" />
   <img src="https://img.shields.io/badge/Content%20License-CC%20BY--NC--SA%204.0-4E8B63?style=flat-square" alt="CC BY-NC-SA 4.0" />
   <img src="https://img.shields.io/badge/Template%20License-MIT-5B6B7A?style=flat-square" alt="MIT License" />
@@ -20,7 +20,7 @@
 
 > **作者 / 人类统筹主编**：高健坤 ([@aporiafox](https://github.com/aporiafox))  
 > **官方开源仓库**：https://github.com/aporiafox/AI-Xue  
-> **版次定位**：通识读本（2026 年 12 月 v1.1.0，新增独立英文下册《Foundations of AI》）  
+> **版次定位**：通识读本（2026 年 12 月 v1.1.2，新增独立英文下册《Foundations of AI》）  
 > **分册授权**：教材图文内容遵循 **[CC BY-NC-SA 4.0](LICENSE)**（免费下载、课堂打印与非商改编）；排版模板与绘图脚本遵循 **[MIT License](LICENSE-MIT)** 开源
 
 ---
@@ -64,12 +64,12 @@
 
 ## 二、获取成品 PDF（全文免费开放获取 · CC BY-NC-SA 4.0）
 
-👉 **推荐一键下载**：请前往本仓库右侧 **[Releases v1.1.0](https://github.com/aporiafox/AI-Xue/releases/latest)** 直接获取最新打包的三册高清 PDF（Release 资产文件名与本地编译输出对照如下）：
+👉 **推荐一键下载**：请前往本仓库右侧 **[Releases v1.1.2](https://github.com/aporiafox/AI-Xue/releases/latest)** 直接获取最新打包的三册高清 PDF（Release 资产文件名与本地编译输出对照如下）：
 - `Foundations-of-AI-Vol2-EN.pdf`（5.19 MB，71 页 · 独立英文数理版 *Foundations of AI*；本地源码编译输出 `output/AI-Xue-Vol2-EN.pdf`）
 - `AI-Xue-Vol1.pdf`（10.73 MB，97 页 · 中文必修第一册；本地编译输出 `output/AI学_必修第一册_上册.pdf`）
 - `AI-Xue-Vol2.pdf`（5.85 MB，81 页 · 中文必修第二册；本地编译输出 `output/AI学_必修第二册_下册.pdf`）
 
-🇨🇳 **国内读者网盘镜像（免梯子）**：[夸克网盘直达](https://pan.quark.cn/s/c52d03f90651) ｜ [百度网盘直达](https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026)（提取码：`2026`）
+🇨🇳 **国内读者网盘镜像（免梯子）**：[夸克网盘直达](https://pan.quark.cn/s/c52d03f90651) ｜ [百度网盘直达](https://pan.baidu.com/s/1wdPdGhwcEJ1mqbvUfEtMqg?pwd=2026)（提取码：`2026`；网盘为早期镜像，最新勘误版 PDF 请优先从上方 GitHub Releases 下载）
 
 ---
 
@@ -131,7 +131,7 @@ python scripts/build_print_16k.py
 
 ## 六、维护状态说明
 
-本套教材 `v1.1.0` 已包含中文全套及独立英文下册。编写者目前为在校学生，日常学业优先，**暂无长期高频维护或实时回复私信的计划**。欢迎在 **[GitHub Discussions 讨论区](https://github.com/aporiafox/AI-Xue/discussions)** 自由交流读后感、教学体验或改编思路；如发现错别字、公式笔误或构建脚本 Bug，请提交至 **[Issues 勘误集中帖](https://github.com/aporiafox/AI-Xue/issues)**，攒够一批后会不定期打包修订。也非常欢迎各位老师、同学与开发者在遵守对应开源协议的前提下直接 Fork 改编！
+本套教材 `v1.1.2` 已包含中文全套及独立英文下册。编写者目前为在校学生，日常学业优先，**暂无长期高频维护或实时回复私信的计划**。欢迎在 **[GitHub Discussions 讨论区](https://github.com/aporiafox/AI-Xue/discussions)** 自由交流读后感、教学体验或改编思路；如发现错别字、公式笔误或构建脚本 Bug，请提交至 **[Issues 勘误集中帖](https://github.com/aporiafox/AI-Xue/issues)**，攒够一批后会不定期打包修订。也非常欢迎各位老师、同学与开发者在遵守对应开源协议的前提下直接 Fork 改编！
 
 <details>
 <summary>📈 项目 Star 增长趋势（Star History）</summary>
