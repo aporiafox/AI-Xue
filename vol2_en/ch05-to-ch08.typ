@@ -316,7 +316,7 @@
 
 #theorem-box(
   "Theorem 6.1: Two-Model Complementary Inclusion-Exclusion",
-  [Across $n >= 1$ objectively verifiable problems, let models $A$ and $B$ pass fractions $p_A$ and $p_B$, and both pass fraction $p_(A B)$. If the verifier accepts every correct answer and rejects every incorrect one, the following bounds hold without assuming independence:
+  [Suppose models $A$ and $B$ answer fractions $p_A$ and $p_B$ of $n >= 1$ problems correctly. Let $p_(A B)$ be the fraction of problems both answer correctly. Assume the verifier accepts every correct answer and rejects every wrong one. Then the combined pass rate satisfies the following bounds even if the models’ results are dependent:
   $ max(p_A, p_B) <= p_(A union B) = p_A + p_B - p_(A B) <= min(1, p_A + p_B) $],
   proof: [For problem $j$, let indicator $I_A (j) in {0, 1}$ mark if $A$ passes and $I_B (j)$ mark $B$. Always $I_(A union B)(j) = I_A (j) + I_B (j) - I_(A inter B)(j)$; averaging over $n$ problems gives the equality. Since $0 <= p_(A B) <= min(p_A, p_B)$, subtracting $min(p_A, p_B)$ yields $max(p_A, p_B)$ on the left, while $p_(A B) >= 0$ and probability $<= 1$ give the right bound.],
 )
@@ -530,7 +530,7 @@
   #p[Why does the mixing formula use square roots—$sqrt(overline(alpha)_t) x_0 + sqrt(1 - overline(alpha)_t) epsilon$—instead of simple linear percentages summing to $1$? Checking variance on one clean midpoint shows why.]
 ]
 
-#p[Suppose the clean latent $x_0$ and independent noise $epsilon$ each have unit variance. The halfway blend $0.5 x_0 + 0.5 epsilon$ has variance $0.5^2 times 1 + 0.5^2 times 1 = 0.5$. Does the variance keep halving? If each step mixes the previous result with fresh independent standard Gaussian noise in equal halves, the variance follows $V_t = 0.25 V_(t-1) + 0.25$ and approaches $1/3$. To keep the variance at $1$, the squares of the two coefficients must sum to $1$ (Figure 7.4).]
+#p[Suppose the clean latent $x_0$ and independent noise $epsilon$ each have variance $1$. Mixing them in equal parts gives $0.5 x_0 + 0.5 epsilon$, with variance $0.5^2 + 0.5^2 = 0.5$. Does the variance halve again? Mix the result with an equal share of fresh, independent standard Gaussian noise. The variance is now $0.25 times 0.5 + 0.25 = 0.375$. Fresh noise contributes $0.25$ at every step, so $V_t = 0.25 V_(t-1) + 0.25$ approaches $1/3$. To keep the variance at $1$, the squares of the two coefficients must sum to $1$ (Figure 7.4).]
 
 #outline-box(
   glyph: "R",
